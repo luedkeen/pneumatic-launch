@@ -35,11 +35,12 @@ h3{font-size:19px;font-weight:700;margin-bottom:6px}
 p{margin:0 0 12px}
 .small{font-size:14px;color:var(--ink2)}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-section{padding:44px 0 8px;border-top:2px solid var(--line);margin-top:44px}
-section:first-of-type{border-top:none;margin-top:0}
+section{padding:26px 0 8px}
+section[hidden]{display:none!important}
+@media print{ section[hidden]{display:block!important} .tabbar{display:none!important} }
 .kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px;font-weight:600}
-.hero{padding:48px 0 8px}
-.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-.02em;max-width:16ch}
+.hero{padding:30px 0 2px}
+.hero h1{font-size:clamp(30px,4.6vw,44px);font-weight:800;letter-spacing:-.02em;max-width:16ch}
 .hero .lede{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(18px,2.4vw,22px);color:var(--ink2);max-width:62ch;margin-top:16px}
 .statrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:150px;flex:1 1 150px}
@@ -76,10 +77,13 @@ h3.theory{margin-top:32px;font-size:20px}
 h3.theory .tnum{color:var(--accent-ink)}
 .deriv{font-size:15.5px;color:var(--ink2);margin-bottom:4px}
 .deriv b{color:var(--ink)}
-nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin-top:28px}
-nav.toc .links{display:flex;flex-wrap:wrap;gap:4px 18px}
-nav.toc a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 2px;display:inline-block}
-nav.toc a:hover{color:var(--accent-ink);text-decoration:underline}
+.tabbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--line);padding:10px 0;margin-top:24px}
+.tabbar .tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.tab:hover{border-color:var(--steel2);color:var(--accent-ink)}
+.tab[aria-selected="true"]{background:var(--steel);border-color:var(--steel);color:#eef6fa}
+@media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#0d151b} }
+.tab:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 .flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:20px 0 6px}
 .flow .step{background:var(--steel);color:#eef6fa;border-radius:10px;padding:12px 10px;position:relative}
 @media (prefers-color-scheme: dark){ .flow .step{background:var(--surface2);color:var(--ink)} }
@@ -88,7 +92,10 @@ nav.toc a:hover{color:var(--accent-ink);text-decoration:underline}
 .flow .step::after{content:"→";position:absolute;right:-11px;top:38%;font-weight:800;color:var(--accent);z-index:2}
 .flow .step:last-child::after{content:""}
 @media (max-width:820px){ .flow{grid-template-columns:1fr 1fr} .flow .step::after{content:""} }
-.calc{display:grid;grid-template-columns:380px 1fr;gap:22px;margin-top:20px}
+.calc{display:grid;grid-template-columns:1.08fr 1fr;gap:22px;margin-top:20px}
+.ctls{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.ctls .ctl{margin-bottom:12px}
+@media (max-width:640px){ .ctls{grid-template-columns:1fr} }
 @media (max-width:900px){ .calc{grid-template-columns:1fr} }
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
 .panel h3{margin-bottom:14px}
@@ -99,9 +106,9 @@ nav.toc a:hover{color:var(--accent-ink);text-decoration:underline}
 .ctl .hint{font-size:12.5px;color:var(--ink2)}
 .results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:560px){ .results{grid-template-columns:1fr} }
-.result{background:var(--surface2);border-radius:10px;padding:14px 16px}
+.result{background:var(--surface2);border-radius:10px;padding:11px 14px}
 .result span{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);display:block}
-.result b{font-size:26px;font-weight:800;font-family:"IBM Plex Mono",monospace;letter-spacing:-.02em}
+.result b{font-size:22px;font-weight:800;font-family:"IBM Plex Mono",monospace;letter-spacing:-.02em}
 .result small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
 .result.hot{background:var(--steel);color:#eef6fa}
 .result.hot span,.result.hot small{color:#bcd4e0}
@@ -163,123 +170,25 @@ svg text{font-family:"IBM Plex Mono",monospace}
     <div class="stat"><b>62 kg</b><span>Air used per launch</span></div>
     <div class="stat"><b>305 kW</b><span>Compressor power · 90 s recharge</span></div>
   </div>
-  <div class="notice">
-    <p><strong>This is an AI project exploring AI capabilities.</strong> The plan, calculations, and this website were developed iteratively with AI models, directed and checked by Ethan (solo author). Section 5 documents the models, prompts, and iteration steps. Section 6 sets up the required two-model comparison — the critique prompt, the decision-log worksheet, and my preliminary view on each likely critique point — for me to complete by running the critique in a second AI model before final submission.</p>
-  </div>
 </header>
 
-<nav class="toc" aria-label="Sections">
-  <div class="links">
-    <a href="#demo">1 · Live demo</a>
-    <a href="#system">2 · How it works</a>
-    <a href="#calcs">3 · Theory &amp; calculations</a>
-    <a href="#validation">4 · Validation</a>
-    <a href="#process">5 · AI process</a>
-    <a href="#compare">6 · Model comparison</a>
-    <a href="#presentation">7 · Presentation</a>
-    <a href="#learned">8 · What I learned</a>
-    <a href="#attribution">9 · Attribution &amp; references</a>
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <div class="tabs" role="tablist" aria-label="Project sections">
+    <button class="tab" type="button" role="tab" id="tab-system" aria-controls="system" aria-selected="true">1 · How it works</button>
+    <button class="tab" type="button" role="tab" id="tab-calcs" aria-controls="calcs" aria-selected="false" tabindex="-1">2 · Theory &amp; calculations</button>
+    <button class="tab" type="button" role="tab" id="tab-demo" aria-controls="demo" aria-selected="false" tabindex="-1">3 · Live demo</button>
+    <button class="tab" type="button" role="tab" id="tab-validation" aria-controls="validation" aria-selected="false" tabindex="-1">4 · Validation</button>
+    <button class="tab" type="button" role="tab" id="tab-process" aria-controls="process" aria-selected="false" tabindex="-1">5 · AI process</button>
+    <button class="tab" type="button" role="tab" id="tab-compare" aria-controls="compare" aria-selected="false" tabindex="-1">6 · Model comparison</button>
+    <button class="tab" type="button" role="tab" id="tab-presentation" aria-controls="presentation" aria-selected="false" tabindex="-1">7 · Presentation</button>
+    <button class="tab" type="button" role="tab" id="tab-learned" aria-controls="learned" aria-selected="false" tabindex="-1">8 · What I learned</button>
+    <button class="tab" type="button" role="tab" id="tab-attribution" aria-controls="attribution" aria-selected="false" tabindex="-1">9 · Attribution &amp; references</button>
   </div>
 </nav>
 
-<!-- ============ 1. DEMO ============ -->
-<section id="demo">
-  <p class="kicker">Section 1 · Interactive demo</p>
-  <h2>Try it: size the launch yourself</h2>
-  <p>Move the sliders. Every output below is recomputed live from the same equations documented in Section 3 — the momentum balance, F = p·A for the piston, the ideal-gas law, a receiver mass balance, continuity with Reynolds number, Mach number and the Haaland friction factor, Darcy–Weisbach with minor losses, and polytropic compression work for the recharge. The design case from the write-up is the starting point.</p>
-  <div class="plain"><span class="plabel">In plain English — what am I looking at?</span><p>Think of this as a <strong>“what if?” machine</strong>. Drag a slider — make the train heavier, the launch faster, or the pipe skinnier — and all the numbers on the right instantly update to show what would happen. Try the pipe slider first: make the pipe very thin and watch the “pressure loss” number shoot up — and the air speed climb toward the speed of sound. That's the core lesson of the whole project: a skinny pipe wastes a lot of pressure, just like trying to blow up a balloon through a coffee stirrer.</p></div>
-  <div class="plain"><span class="plabel">Words used on this page, in simple terms</span><div class="glossary">
-    <div><b>Pneumatic</b><span>Using pressurized air to push things. Like a bicycle pump, a nail gun, or the whoosh tube at a drive-through bank — scaled up enormously.</span></div>
-    <div><b>Receiver</b><span>The storage tank that saves up compressed air slowly, then lets it all out at once. Think of blowing up a balloon slowly, then letting go.</span></div>
-    <div><b>Piston</b><span>A plug that slides inside a tube (the cylinder). Air pushes on one face of the plug, and the plug drags the train with it.</span></div>
-    <div><b>Compressor</b><span>The pump for air. It squeezes ordinary air into the receiver tank between launches, the slow-and-patient part of the machine.</span></div>
-    <div><b>Pressure — gauge vs. absolute</b><span>How hard the air is pushing. “Gauge” is measured above the air around us (what a tire gauge reads); “absolute” counts from a total vacuum. They differ by about 0.1 MPa — one atmosphere.</span></div>
-    <div><b>Mass flow (ṁ)</b><span>How many kilograms of air move per second — air has weight, and this launch throws 62 kg of it per ride.</span></div>
-    <div><b>Mach number</b><span>Air speed compared with the speed of sound. Below about 0.3, air behaves almost like an incompressible fluid; near 1, it chokes and losses explode.</span></div>
-    <div><b>Friction loss / pressure loss</b><span>Pressure wasted as air rubs against the inside of the pipe and squeezes through valves and bends. The longer and skinnier the pipe, the more you lose.</span></div>
-    <div><b>Thrust</b><span>Just the push force that gets the train moving.</span></div>
-    <div><b>Kinetic energy (KE)</b><span>The energy of a moving thing. A heavier or faster train has more of it — and the machine has to supply all of it.</span></div>
-    <div><b>Expansion cooling</b><span>Air gets cold when it expands quickly — the reason a spray can chills in your hand. Here the expanding air can drop below freezing, which matters for valves and seals.</span></div>
-  </div></div>
-
-  <div class="calc">
-    <div class="panel">
-      <h3>Design inputs</h3>
-      <div class="ctl">
-        <label for="mass">Loaded train mass <output id="o-mass">7,500 kg</output></label>
-        <input type="range" id="mass" min="4000" max="12000" step="250" value="7500">
-      </div>
-      <div class="ctl">
-        <label for="speed">Target speed <output id="o-speed">35.0 m/s · 78 mph</output></label>
-        <input type="range" id="speed" min="20" max="48" step="0.5" value="35">
-      </div>
-      <div class="ctl">
-        <label for="time">Launch time <output id="o-time">2.8 s</output></label>
-        <input type="range" id="time" min="1.8" max="4.5" step="0.1" value="2.8">
-      </div>
-      <div class="ctl">
-        <label for="piston">Piston diameter <output id="o-piston">0.36 m</output></label>
-        <input type="range" id="piston" min="0.25" max="0.50" step="0.01" value="0.36">
-        <span class="hint">A bigger piston needs less pressure for the same thrust — but sweeps more air per metre of travel.</span>
-      </div>
-      <div class="ctl">
-        <label for="pstore">Receiver storage pressure <output id="o-pstore">3.0 MPa abs</output></label>
-        <input type="range" id="pstore" min="2" max="4" step="0.1" value="3">
-        <span class="hint">Higher storage pressure shrinks the tank; the tank must still hold 1.2 MPa abs at the end of the launch.</span>
-      </div>
-      <div class="ctl">
-        <label for="diam">Supply line diameter <output id="o-diam">0.25 m</output></label>
-        <input type="range" id="diam" min="0.10" max="0.30" step="0.01" value="0.25">
-        <span class="hint">One main line, L = 15 m, commercial steel, ΣK = 6 for valves, bends &amp; manifold, at ~2.0 MPa abs line pressure.</span>
-      </div>
-      <div class="ctl">
-        <label for="recharge">Recharge time <output id="o-recharge">90 s</output></label>
-        <input type="range" id="recharge" min="30" max="150" step="5" value="90">
-      </div>
-      <p class="small">Fixed assumptions: air at T = 300 K, R = 287 J/kg·K; rolling + aero drag allowance 5 kN; receiver end pressure 1.2 MPa abs; supply-line pressure ≈ 2.0 MPa abs (ρ = 23.2 kg/m³, μ = 1.85 × 10⁻⁵ Pa·s, speed of sound c = 347 m/s); compression polytropic with n = 1.3 from atmospheric pressure.</p>
-      <p class="small"><strong>In plain English:</strong> some things stay fixed while you play — the air temperature, the storage tank's “empty” pressure (it never fully empties; it stops at 1.2 MPa), the pipe's length, and a small extra push (5 kN) set aside to overcome the train's wheels and the air pushing back.</p>
-    </div>
-
-    <div>
-      <div class="results">
-        <div class="result"><span>Acceleration</span><b id="r-accel">—</b><small id="r-accel-g"></small></div>
-        <div class="result"><span>Launch distance</span><b id="r-dist">—</b><small>s = ½·a·t²</small></div>
-        <div class="result"><span>Design thrust</span><b id="r-thrust">—</b><small>m·a + 5 kN drag allowance</small></div>
-        <div class="result"><span>Train kinetic energy</span><b id="r-ke">—</b><small>½·m·v²</small></div>
-        <div class="result hot"><span>Peak mechanical power</span><b id="r-ppeak">—</b><small>F<sub>d</sub>·v at top speed</small></div>
-        <div class="result hot"><span>Piston pressure needed</span><b id="r-ppist">—</b><small id="r-ppist-abs"></small></div>
-        <div class="result"><span>Air per launch</span><b id="r-air">—</b><small id="r-air-vol"></small></div>
-        <div class="result"><span>Peak mass flow</span><b id="r-mdot">—</b><small id="r-mdot-avg"></small></div>
-        <div class="result"><span>Receiver volume</span><b id="r-tank">—</b><small>mass balance over the usable pressure drop (p₁ − p₂)</small></div>
-        <div class="result"><span>Line velocity / Mach</span><b id="r-line">—</b><small id="r-line-sub"></small></div>
-        <div class="result"><span>Reynolds number</span><b id="r-re">—</b><small id="r-f"></small></div>
-        <div class="result"><span>Total line pressure loss</span><b id="r-dp">—</b><small id="r-dp-pct"></small></div>
-        <div class="result"><span>Compression energy / launch</span><b id="r-ecomp">—</b><small>polytropic, n = 1.3, from atmospheric</small></div>
-        <div class="result"><span>Compressor power</span><b id="r-pcomp">—</b><small id="r-pcomp-hp"></small></div>
-        <div class="result"><span>Average launch power</span><b id="r-pavg">—</b><small>work ÷ launch time — note the gap to peak: that gap is the receiver's job</small></div>
-      </div>
-      <div class="verdict" id="verdict">—</div>
-    </div>
-  </div>
-
-  <h3 style="margin-top:30px">The core tradeoff: pressure loss vs. pipe diameter</h3>
-  <p>At the design peak mass flow, friction and fitting losses collapse as diameter grows — but a bigger line costs more, weighs more, and holds more high-pressure air. The chart and table update with your slider settings; the highlighted row is your current diameter.</p>
-  <div class="plain"><span class="plabel">In plain English</span><p><strong>Bigger pipe = less waste, but more money.</strong> A wide pipe lets the air glide through easily, so almost no pressure is wasted. A narrow pipe forces the air to squeeze and rub — at 0.10 m it would have to move at 243 m/s, 70% of the speed of sound, and nearly 5.8 MPa of pressure would be thrown away: more than the line even carries, so that size simply cannot work. The pick here is <strong>0.25 m</strong> (about 10 inches across), which wastes only 120 kPa — 6% of the line pressure.</p></div>
-  <div class="panel" style="margin-top:14px">
-    <svg id="chart" viewBox="0 0 720 300" width="100%" role="img" aria-label="Chart of total line pressure loss versus pipe diameter"></svg>
-    <p class="figcap">Total line pressure loss (friction + minor losses, ΣK = 6) vs. supply-line diameter at the current peak mass flow. Marker = your selected diameter.</p>
-  </div>
-  <div class="tablewrap">
-    <table class="stack-table" id="dtable">
-      <thead><tr><th>Diameter</th><th class="num">Velocity</th><th class="num">Mach</th><th class="num">Reynolds</th><th class="num">f</th><th class="num">ΔP friction</th><th class="num">ΔP minor</th><th class="num">ΔP total</th><th class="num">% of line P</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ============ 2. SYSTEM ============ -->
-<section id="system">
-  <p class="kicker">Section 2 · The system</p>
+<!-- ============ 1. SYSTEM ============ -->
+<section id="system" role="tabpanel" aria-labelledby="tab-system">
+  <p class="kicker">Section 1 · The system</p>
   <h2>Store slowly, spend fast</h2>
   <p>A pneumatic launch (S&amp;S's compressed-air design, used on Maxx Force) separates <em>making</em> power from <em>delivering</em> it. A modest compressor spends ~90 seconds charging a receiver tank; the launch then spends that stored air in under 3 seconds. That is why the peak mechanical power (3.46 MW) can be ~11× the compressor power (305 kW) — the central Transport 1 idea of this project. For contrast, Kingda Ka's Intamin launch did the same store-slowly-spend-fast trick with pressurized oil and hydraulic motors; the S&amp;S design sized here does it with compressed air and a piston.</p>
   <div class="plain"><span class="plabel">In plain English</span><p>Here's the trick, and it's the whole idea of the project: <strong>save up slowly, spend it all at once.</strong> A normal compressor isn't strong enough to launch a coaster by itself — that would take a gigantic, expensive machine. So instead, it spends about 90 seconds slowly squeezing air into a storage tank, like inflating a balloon a little at a time. Then — whoosh — the tank releases everything in under 3 seconds. That burst is about 11 times stronger than the compressor alone. It's the same reason you charge your phone for an hour and then it can flash its camera light in a split second: storing energy lets you spend it faster than you made it. Read the 7 boxes below left to right — that's the journey the air takes, from quiet tank to flying train.</p></div>
@@ -293,11 +202,11 @@ svg text{font-family:"IBM Plex Mono",monospace}
     <div class="step"><b>7 · Train</b><span>Catch car engages the train and accelerates it to target speed</span></div>
   </div>
   <div class="plain"><span class="plabel">In plain English — the 7 steps, simply</span><p><strong>1.</strong> A compressor slowly squeezes air. <strong>2.</strong> A big tank stores it under high pressure, like a coiled spring. <strong>3.</strong> Valves snap open. <strong>4.</strong> The air races through a fat pipe. <strong>5.</strong> It shoves a piston inside a cylinder, hard. <strong>6.</strong> The piston drags a small cart down the track. <strong>7.</strong> The cart is hooked to the train — and off you go.</p></div>
-  <p class="small">Reference case: Maxx Force (Six Flags Great America, opened 2019) launches 0 → 78 mph (126 km/h, 35 m/s) in 1.8 s, about 1.98 g. S&amp;S does not publish piston sizes, tank volumes, or line diameters, so this project sizes its own self-consistent design case (Section 3) — deliberately gentler, at 1.27 g — and uses the real ride only as an order-of-magnitude validation (Section 4). In plain English: the company never published its pipe or tank sizes, so instead of guessing them, this project designs its own slightly gentler launch from scratch — and only uses the real ride as a reality check in Section 4.</p>
+  <p class="small">Reference case: Maxx Force (Six Flags Great America, opened 2019) launches 0 → 78 mph (126 km/h, 35 m/s) in 1.8 s, about 1.98 g. S&amp;S does not publish piston sizes, tank volumes, or line diameters, so this project sizes its own self-consistent design case (Section 2) — deliberately gentler, at 1.27 g — and uses the real ride only as an order-of-magnitude validation (Section 4). In plain English: the company never published its pipe or tank sizes, so instead of guessing them, this project designs its own slightly gentler launch from scratch — and only uses the real ride as a reality check in Section 4.</p>
 </section>
 
-<!-- ============ 3. CALCS ============ -->
-<section id="calcs">
+<!-- ============ 2. CALCS ============ -->
+<section id="calcs" role="tabpanel" aria-labelledby="tab-calcs" hidden>
   <style>
     .words p{margin:0 0 10px}
     .calcblock{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0 30px}
@@ -307,9 +216,9 @@ svg text{font-family:"IBM Plex Mono",monospace}
     .pe{font-size:15px;color:var(--ink2);margin:2px 0 12px}
     .pe b{color:var(--ink)}
   </style>
-  <p class="kicker">Section 3 · Theory &amp; calculations</p>
+  <p class="kicker">Section 2 · Theory &amp; calculations</p>
   <h2>Theory &amp; calculations — a textbook walkthrough</h2>
-  <p>Read each step the way a textbook presents it: <strong>the words come first</strong> — what is happening physically, which balance or law applies and why, what is assumed, and what each symbol means — <strong>and the calculation sits below the words</strong>. Following the derivation convention used throughout this section, the calculation blocks in the foundations and Steps 1–10 are <strong>symbolic only</strong>: the governing equation and its algebraic rearrangement to the final symbolic form, with no numbers substituted. The foundations state the Transport 1 balances every step draws on — the general balance and continuity, the momentum balance from the integral form through Navier–Stokes, the mechanical-energy balance, and the pressure definitions — and Steps 7–10 add the flow-regime check, the calculated drag, the choked-flow check at the valve, and the dimensional analysis. <strong>Every number is held back to the very end</strong> of this section, in <a href="#t-worked">“Plug in the numbers — worked example,”</a> where the design-case values are substituted into each symbolic result and every final number and numeric table appears. Every symbol is defined in the <a href="#t-nomen">nomenclature table</a>. The live demo in Section 1 evaluates these same steps.</p>
+  <p>Read each step the way a textbook presents it: <strong>the words come first</strong> — what is happening physically, which balance or law applies and why, what is assumed, and what each symbol means — <strong>and the calculation sits below the words</strong>. Following the derivation convention used throughout this section, the calculation blocks in the foundations and Steps 1–10 are <strong>symbolic only</strong>: the governing equation and its algebraic rearrangement to the final symbolic form, with no numbers substituted. The foundations state the Transport 1 balances every step draws on — the general balance and continuity, the momentum balance from the integral form through Navier–Stokes, the mechanical-energy balance, and the pressure definitions — and Steps 7–10 add the flow-regime check, the calculated drag, the choked-flow check at the valve, and the dimensional analysis. <strong>Every number is held back to the very end</strong> of this section, in <a href="#t-worked">“Plug in the numbers — worked example,”</a> where the design-case values are substituted into each symbolic result and every final number and numeric table appears. Every symbol is defined in the <a href="#t-nomen">nomenclature table</a>. The live demo in Section 3 evaluates these same steps.</p>
 
   <div class="theorynav" aria-label="Theory contents">
     <b>Contents</b>
@@ -633,7 +542,7 @@ Eu = ½·[ f·(L/D) + ΣK ] &nbsp;&nbsp;[the Step 5 loss bracket, in dynamic-pre
   <h3 style="margin-top:26px">Using this page</h3>
   <div class="card">
     <ul>
-      <li><strong>Demo (Section 1)</strong> — change any input and Steps 1–6 recompute; the diameter table and chart are Step 5 evaluated across D.</li>
+      <li><strong>Demo (Section 3)</strong> — change any input and Steps 1–6 recompute; the diameter table and chart are Step 5 evaluated across D.</li>
       <li><strong>Theory (this section)</strong> — the foundations and the ten textbook walkthrough steps in symbols, the nomenclature, the model notes, and the worked example where the numbers land.</li>
       <li><strong>Worked example</strong> — use it to hand-check any single number on the page: each substitution starts from the symbolic result of its step.</li>
       <li><strong>Sensitivity</strong> — predict the effect of a slider change before making it, then verify in the demo.</li>
@@ -641,7 +550,7 @@ Eu = ½·[ f·(L/D) + ΣK ] &nbsp;&nbsp;[the Step 5 loss bracket, in dynamic-pre
   </div>
 
   <h3 id="t-worked" style="margin-top:34px">Plug in the numbers — worked example</h3>
-  <p>This subsection is the <strong>only place in Section 3 where numbers appear</strong>. It takes each symbolic result from Steps 1–6, substitutes the design-case values, and gives every final number — followed by the numeric tables (receiver tradeoff, supply-line diameters, dimensionless groups, sensitivity) and the cost of the shortcuts named in the notes. Design-case inputs: train mass m = 7,500 kg; target speed v = 35 m/s; launch time t = 2.8 s; drag allowance F<sub>drag</sub> = 5 kN; piston diameter D = 0.36 m; air at T = 300 K with R = 287 J/kg·K; receiver charged at p<sub>1</sub> = 3.0 MPa abs, ending at p<sub>2</sub> = 1.2 MPa abs; supply line L = 15 m at ≈ 2.0 MPa abs line pressure (ρ<sub>line</sub> = 23.2 kg/m³, μ = 1.85 × 10⁻⁵ Pa·s, speed of sound c = 347 m/s, ΣK = 6); compression polytropic with n = 1.3; recharge time t<sub>recharge</sub> = 90 s. For Steps 7–10: outside air ρ<sub>air</sub> = 1.2 kg/m³ with train frontal area A<sub>front</sub> = 6.25 m² and drag coefficient C<sub>d</sub> = 1.1; valve upstream (stagnation) state p<sub>0</sub> = 3.0 MPa abs, T<sub>0</sub> = 300 K, γ = 1.4.</p>
+  <p>This subsection is the <strong>only place in Section 2 where numbers appear</strong>. It takes each symbolic result from Steps 1–6, substitutes the design-case values, and gives every final number — followed by the numeric tables (receiver tradeoff, supply-line diameters, dimensionless groups, sensitivity) and the cost of the shortcuts named in the notes. Design-case inputs: train mass m = 7,500 kg; target speed v = 35 m/s; launch time t = 2.8 s; drag allowance F<sub>drag</sub> = 5 kN; piston diameter D = 0.36 m; air at T = 300 K with R = 287 J/kg·K; receiver charged at p<sub>1</sub> = 3.0 MPa abs, ending at p<sub>2</sub> = 1.2 MPa abs; supply line L = 15 m at ≈ 2.0 MPa abs line pressure (ρ<sub>line</sub> = 23.2 kg/m³, μ = 1.85 × 10⁻⁵ Pa·s, speed of sound c = 347 m/s, ΣK = 6); compression polytropic with n = 1.3; recharge time t<sub>recharge</sub> = 90 s. For Steps 7–10: outside air ρ<sub>air</sub> = 1.2 kg/m³ with train frontal area A<sub>front</sub> = 6.25 m² and drag coefficient C<sub>d</sub> = 1.1; valve upstream (stagnation) state p<sub>0</sub> = 3.0 MPa abs, T<sub>0</sub> = 300 K, γ = 1.4.</p>
 
   <div class="calcblock">
     <h4>Step 1 — Train dynamics, with numbers</h4>
@@ -788,8 +697,113 @@ Step 10 — Euler number: &nbsp;Eu = Δp/(ρ·v²) = 120 kPa / (23.2 × 38.9²) 
 
 </section>
 
+<!-- ============ 3. DEMO ============ -->
+<section id="demo" role="tabpanel" aria-labelledby="tab-demo" hidden>
+  <p class="kicker">Section 3 · Interactive demo</p>
+  <h2>Try it: size the launch yourself</h2>
+  <p>Move the sliders. Every output below is recomputed live from the same equations documented in Section 2 — the momentum balance, F = p·A for the piston, the ideal-gas law, a receiver mass balance, continuity with Reynolds number, Mach number and the Haaland friction factor, Darcy–Weisbach with minor losses, and polytropic compression work for the recharge. The design case from the write-up is the starting point.</p>
+  
+  
+
+  <div class="calc">
+    <div class="calccol">
+    <div class="panel">
+      <h3>Design inputs</h3>
+      <div class="ctls">
+      <div class="ctl">
+        <label for="mass">Loaded train mass <output id="o-mass">7,500 kg</output></label>
+        <input type="range" id="mass" min="4000" max="12000" step="250" value="7500">
+      </div>
+      <div class="ctl">
+        <label for="speed">Target speed <output id="o-speed">35.0 m/s · 78 mph</output></label>
+        <input type="range" id="speed" min="20" max="48" step="0.5" value="35">
+      </div>
+      <div class="ctl">
+        <label for="time">Launch time <output id="o-time">2.8 s</output></label>
+        <input type="range" id="time" min="1.8" max="4.5" step="0.1" value="2.8">
+      </div>
+      <div class="ctl">
+        <label for="piston">Piston diameter <output id="o-piston">0.36 m</output></label>
+        <input type="range" id="piston" min="0.25" max="0.50" step="0.01" value="0.36">
+        <span class="hint">A bigger piston needs less pressure for the same thrust — but sweeps more air per metre of travel.</span>
+      </div>
+      <div class="ctl">
+        <label for="pstore">Receiver storage pressure <output id="o-pstore">3.0 MPa abs</output></label>
+        <input type="range" id="pstore" min="2" max="4" step="0.1" value="3">
+        <span class="hint">Higher storage pressure shrinks the tank; the tank must still hold 1.2 MPa abs at the end of the launch.</span>
+      </div>
+      <div class="ctl">
+        <label for="diam">Supply line diameter <output id="o-diam">0.25 m</output></label>
+        <input type="range" id="diam" min="0.10" max="0.30" step="0.01" value="0.25">
+        <span class="hint">One main line, L = 15 m, commercial steel, ΣK = 6 for valves, bends &amp; manifold, at ~2.0 MPa abs line pressure.</span>
+      </div>
+      <div class="ctl">
+        <label for="recharge">Recharge time <output id="o-recharge">90 s</output></label>
+        <input type="range" id="recharge" min="30" max="150" step="5" value="90">
+      </div>
+      </div>
+      <p class="small">Fixed assumptions: air at T = 300 K, R = 287 J/kg·K; rolling + aero drag allowance 5 kN; receiver end pressure 1.2 MPa abs; supply-line pressure ≈ 2.0 MPa abs (ρ = 23.2 kg/m³, μ = 1.85 × 10⁻⁵ Pa·s, speed of sound c = 347 m/s); compression polytropic with n = 1.3 from atmospheric pressure.</p>
+      <p class="small"><strong>In plain English:</strong> some things stay fixed while you play — the air temperature, the storage tank's “empty” pressure (it never fully empties; it stops at 1.2 MPa), the pipe's length, and a small extra push (5 kN) set aside to overcome the train's wheels and the air pushing back.</p>
+    </div>
+
+    <h3 style="margin-top:22px">The core tradeoff: pressure loss vs. pipe diameter</h3>
+  <p>At the design peak mass flow, friction and fitting losses collapse as diameter grows — but a bigger line costs more, weighs more, and holds more high-pressure air. The chart and table update with your slider settings; the highlighted row is your current diameter.</p>
+    <div class="panel" style="margin-top:14px">
+    <svg id="chart" viewBox="0 0 720 300" width="100%" role="img" aria-label="Chart of total line pressure loss versus pipe diameter"></svg>
+    <p class="figcap">Total line pressure loss (friction + minor losses, ΣK = 6) vs. supply-line diameter at the current peak mass flow. Marker = your selected diameter.</p>
+  </div>
+    </div>
+
+    <div>
+      <div class="results">
+        <div class="result"><span>Acceleration</span><b id="r-accel">—</b><small id="r-accel-g"></small></div>
+        <div class="result"><span>Launch distance</span><b id="r-dist">—</b><small>s = ½·a·t²</small></div>
+        <div class="result"><span>Design thrust</span><b id="r-thrust">—</b><small>m·a + 5 kN drag allowance</small></div>
+        <div class="result"><span>Train kinetic energy</span><b id="r-ke">—</b><small>½·m·v²</small></div>
+        <div class="result hot"><span>Peak mechanical power</span><b id="r-ppeak">—</b><small>F<sub>d</sub>·v at top speed</small></div>
+        <div class="result hot"><span>Piston pressure needed</span><b id="r-ppist">—</b><small id="r-ppist-abs"></small></div>
+        <div class="result"><span>Air per launch</span><b id="r-air">—</b><small id="r-air-vol"></small></div>
+        <div class="result"><span>Peak mass flow</span><b id="r-mdot">—</b><small id="r-mdot-avg"></small></div>
+        <div class="result"><span>Receiver volume</span><b id="r-tank">—</b><small>mass balance over the usable pressure drop (p₁ − p₂)</small></div>
+        <div class="result"><span>Line velocity / Mach</span><b id="r-line">—</b><small id="r-line-sub"></small></div>
+        <div class="result"><span>Reynolds number</span><b id="r-re">—</b><small id="r-f"></small></div>
+        <div class="result"><span>Total line pressure loss</span><b id="r-dp">—</b><small id="r-dp-pct"></small></div>
+        <div class="result"><span>Compression energy / launch</span><b id="r-ecomp">—</b><small>polytropic, n = 1.3, from atmospheric</small></div>
+        <div class="result"><span>Compressor power</span><b id="r-pcomp">—</b><small id="r-pcomp-hp"></small></div>
+        <div class="result"><span>Average launch power</span><b id="r-pavg">—</b><small>work ÷ launch time — note the gap to peak: that gap is the receiver's job</small></div>
+      </div>
+      <div class="verdict" id="verdict">—</div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div class="tablewrap">
+    <table class="stack-table" id="dtable">
+      <thead><tr><th>Diameter</th><th class="num">Velocity</th><th class="num">Mach</th><th class="num">Reynolds</th><th class="num">f</th><th class="num">ΔP friction</th><th class="num">ΔP minor</th><th class="num">ΔP total</th><th class="num">% of line P</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="plain"><span class="plabel">In plain English</span><p><strong>Bigger pipe = less waste, but more money.</strong> A wide pipe lets the air glide through easily, so almost no pressure is wasted. A narrow pipe forces the air to squeeze and rub — at 0.10 m it would have to move at 243 m/s, 70% of the speed of sound, and nearly 5.8 MPa of pressure would be thrown away: more than the line even carries, so that size simply cannot work. The pick here is <strong>0.25 m</strong> (about 10 inches across), which wastes only 120 kPa — 6% of the line pressure.</p></div>
+  <div class="plain"><span class="plabel">In plain English — what am I looking at?</span><p>Think of this as a <strong>“what if?” machine</strong>. Drag a slider — make the train heavier, the launch faster, or the pipe skinnier — and all the numbers on the right instantly update to show what would happen. Try the pipe slider first: make the pipe very thin and watch the “pressure loss” number shoot up — and the air speed climb toward the speed of sound. That's the core lesson of the whole project: a skinny pipe wastes a lot of pressure, just like trying to blow up a balloon through a coffee stirrer.</p></div>
+  <div class="plain"><span class="plabel">Words used on this page, in simple terms</span><div class="glossary">
+    <div><b>Pneumatic</b><span>Using pressurized air to push things. Like a bicycle pump, a nail gun, or the whoosh tube at a drive-through bank — scaled up enormously.</span></div>
+    <div><b>Receiver</b><span>The storage tank that saves up compressed air slowly, then lets it all out at once. Think of blowing up a balloon slowly, then letting go.</span></div>
+    <div><b>Piston</b><span>A plug that slides inside a tube (the cylinder). Air pushes on one face of the plug, and the plug drags the train with it.</span></div>
+    <div><b>Compressor</b><span>The pump for air. It squeezes ordinary air into the receiver tank between launches, the slow-and-patient part of the machine.</span></div>
+    <div><b>Pressure — gauge vs. absolute</b><span>How hard the air is pushing. “Gauge” is measured above the air around us (what a tire gauge reads); “absolute” counts from a total vacuum. They differ by about 0.1 MPa — one atmosphere.</span></div>
+    <div><b>Mass flow (ṁ)</b><span>How many kilograms of air move per second — air has weight, and this launch throws 62 kg of it per ride.</span></div>
+    <div><b>Mach number</b><span>Air speed compared with the speed of sound. Below about 0.3, air behaves almost like an incompressible fluid; near 1, it chokes and losses explode.</span></div>
+    <div><b>Friction loss / pressure loss</b><span>Pressure wasted as air rubs against the inside of the pipe and squeezes through valves and bends. The longer and skinnier the pipe, the more you lose.</span></div>
+    <div><b>Thrust</b><span>Just the push force that gets the train moving.</span></div>
+    <div><b>Kinetic energy (KE)</b><span>The energy of a moving thing. A heavier or faster train has more of it — and the machine has to supply all of it.</span></div>
+    <div><b>Expansion cooling</b><span>Air gets cold when it expands quickly — the reason a spray can chills in your hand. Here the expanding air can drop below freezing, which matters for valves and seals.</span></div>
+  </div></div>
+</section>
+
 <!-- ============ 4. VALIDATION ============ -->
-<section id="validation">
+<section id="validation" role="tabpanel" aria-labelledby="tab-validation" hidden>
   <p class="kicker">Section 4 · Validation</p>
   <h2>Does the design sit plausibly against Maxx Force, the real S&amp;S ride?</h2>
   <p>S&amp;S does not publish the internal sizing of its launches, so the honest check is at the level of what <em>is</em> published: launch performance. This design case deliberately keeps the same train and target speed used throughout the project and asks whether the resulting machine is in the real ride's family:</p>
@@ -809,7 +823,7 @@ Step 10 — Euler number: &nbsp;Eu = Δp/(ρ·v²) = 120 kPa / (23.2 × 38.9²) 
 </section>
 
 <!-- ============ 5. PROCESS ============ -->
-<section id="process">
+<section id="process" role="tabpanel" aria-labelledby="tab-process" hidden>
   <p class="kicker">Section 5 · AI process &amp; documentation</p>
   <h2>How this project was planned and iterated</h2>
   <p>This project was built as an exploration of AI capabilities for a ChemE Transport 1 course: AI generated the plan and first-pass calculations, and Ethan directed each iteration — choosing the topic, setting the design case, and stress-testing the assumptions. The rubric's second-model critique is set up as a defined step in Section 6 (prompt, workflow, and decision log), to be run in a different AI model before final submission, with Ethan making the accept/reject calls.</p>
@@ -850,7 +864,7 @@ Step 10 — Euler number: &nbsp;Eu = Δp/(ρ·v²) = 120 kPa / (23.2 × 38.9²) 
 </section>
 
 <!-- ============ 6. COMPARISON ============ -->
-<section id="compare">
+<section id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
   <p class="kicker">Section 6 · Two-model comparison (rubric requirement 5)</p>
   <h2>Model A planned it. Model B's critique is the next step — here's the setup.</h2>
   <div class="plain"><span class="plabel">In plain English</span><p><strong>Why two AIs?</strong> The class requires it — and it's a good idea anyway. One AI (Model A) built this project. A <em>different</em> AI (Model B) will be asked to attack it: check the math, find the weak spots, suggest fixes. Then Ethan decides, suggestion by suggestion, what to accept and what to reject — and has to explain why. It's like having a second doctor give an independent opinion before surgery. That check hasn't happened yet: below is the exact question Ethan will paste into the second AI, plus a scorecard listing the weak spots already spotted, ready to be filled in when the critique comes back.</p></div>
@@ -887,7 +901,7 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
       <tbody>
         <tr><td data-l="Critique point">Size the receiver by the usable pressure drop (p₁ − p₂), not by p₁ alone</td><td data-l="Decision"><span class="tag acc">Preliminary: keep mass balance</span></td><td data-l="Justification">Model A's first sketch divided by p₁, which gives 1.78 m³ — a tank that would run out of usable pressure mid-launch. The plan already replaces it with the mass balance over (p₁ − p₂) = 1.8 MPa in Step 4 and the demo (2.97 m³). Model B is asked to verify the end-pressure choice (1.2 MPa abs vs. the 1.07 MPa abs cylinder need) and the arithmetic.</td></tr>
         <tr><td data-l="Critique point">Add minor losses (valves, bends, manifold) — friction alone understates line loss</td><td data-l="Decision"><span class="tag acc">Preliminary: keep ΣK method</span></td><td data-l="Justification">Already implemented (ΣK = 6) in the demo, the diameter table, and the chart — in this short, fat line the minor losses are ~7.5× the friction loss, so the point changes the design conclusion materially. Model B is asked to sanity-check ΣK = 6 against typical launch-valve, bend, and manifold coefficients.</td></tr>
-        <tr><td data-l="Critique point">Size the line at peak mass flow (end of launch), not average mass flow</td><td data-l="Decision"><span class="tag acc">Preliminary: keep</span></td><td data-l="Justification">Physically motivated: the piston's demand peaks at top speed, and losses scale with ṁ², so sizing at the 22.2 kg/s average would understate the loss roughly fourfold. Reflected in Step 5 and the sizing-point note in Section 3. Model B is asked to check the timing assumption — whether peak flow really coincides with the tightest pressure margin.</td></tr>
+        <tr><td data-l="Critique point">Size the line at peak mass flow (end of launch), not average mass flow</td><td data-l="Decision"><span class="tag acc">Preliminary: keep</span></td><td data-l="Justification">Physically motivated: the piston's demand peaks at top speed, and losses scale with ṁ², so sizing at the 22.2 kg/s average would understate the loss roughly fourfold. Reflected in Step 5 and the sizing-point note in Section 2. Model B is asked to check the timing assumption — whether peak flow really coincides with the tightest pressure margin.</td></tr>
         <tr><td data-l="Critique point">Calculate expansion cooling (to ≈ 237 K) but do not feed it back into the density and flow steps</td><td data-l="Decision"><span class="tag acc">Preliminary: keep + discuss</span></td><td data-l="Justification">The cooling is computed and stated as a limitation in Steps 3–6 rather than hidden: cold air at the cylinder is denser, which would slightly reduce the volumetric demand, so the isothermal-density model is conservative on air mass. Model B is asked whether that discussion suffices or a temperature-corrected density pass should be added.</td></tr>
         <tr><td data-l="Critique point">Check the ideal-gas assumption at 3.0 MPa — should a compressibility factor Z be applied?</td><td data-l="Decision"><span class="tag acc">Preliminary: keep ideal gas, verify</span></td><td data-l="Justification">Air at 3.0 MPa and 300 K is close to ideal, and every downstream number (density, tank volume, compression work) inherits the assumption, so it deserves an independent check rather than a shrug. Model B is asked to quantify the error; if it shows a correction larger than a few percent, I'll add it and say so in the final log.</td></tr>
         <tr><td data-l="Critique point">Replace the lumped 5 kN drag with a full v² aerodynamic + rolling model</td><td data-l="Decision"><span class="tag rej">Preliminary: reject (for now)</span></td><td data-l="Justification">Drag is ~5% of thrust at design conditions, and no defensible published C<sub>D</sub>·A exists for a coaster train — a fancier model would add false precision. Kept as a stated limitation and a 'learn more' item unless Model B can cite a usable drag source.</td></tr>
@@ -918,7 +932,7 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
 </section>
 
 <!-- ============ 7. PRESENTATION ============ -->
-<section id="presentation">
+<section id="presentation" role="tabpanel" aria-labelledby="tab-presentation" hidden>
   <style>
     .videoframe{aspect-ratio:16/9;border:2px dashed var(--warn);border-radius:12px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;margin-top:12px}
     .videoframe .vf-label{font-weight:800;font-size:19px}
@@ -964,7 +978,7 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
       <h3>Presentation script outline (~8 minutes)</h3>
       <ul>
         <li><strong>0:00 Hook</strong> — 78 mph in 1.8 s on Maxx Force: where does that power come from? Not the compressor.</li>
-        <li><strong>0:45 The system</strong> — walk the 7-step flow diagram (Section 2).</li>
+        <li><strong>0:45 The system</strong> — walk the 7-step flow diagram (Section 1).</li>
         <li><strong>1:45 Live demo</strong> — run the sliders; show the 0.15 m line mistake and the compressor-vs-peak power gap.</li>
         <li><strong>4:00 Calculations</strong> — the six steps, assumptions stated out loud, including the −36 °C expansion cooling.</li>
         <li><strong>5:30 Validation</strong> — Maxx Force comparison: same speed, gentler acceleration, plausible pressures.</li>
@@ -980,7 +994,7 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
 </section>
 
 <!-- ============ 8. LEARNED ============ -->
-<section id="learned">
+<section id="learned" role="tabpanel" aria-labelledby="tab-learned" hidden>
   <p class="kicker">Section 8 · Reflection</p>
   <h2>What I learned, and what I want to learn next</h2>
   <div class="plain"><span class="plabel">In plain English</span><p><strong>The three big takeaways, no jargon:</strong> (1) Storing energy up and releasing it in a burst beats buying a bigger motor — every time. (2) Pipe size matters way more than you'd guess: make a pipe just a little wider and the wasted pressure drops dramatically — and in a short fat pipe, the valves and bends waste more than the pipe itself. (3) Air is not just “invisible stuff”: it has weight (62 kg per launch!), it gets freezing cold when it expands, and if you push it through too small a pipe it starts behaving like it's approaching the speed of sound. The boxes below say the same things in course language, plus what I'd study next — mainly, tracking the launch second-by-second instead of in snapshots, and designing for the cold.</p></div>
@@ -1010,15 +1024,15 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
   <h3 style="margin-top:26px">In-class presentation (requirement 7)</h3>
   <ul class="checklist">
     <li class="open">Presenting in class on the last day of class and at the scheduled final exam time/location — this website is the presentation: open it, run the demo live, and follow the script outline in Section 7.</li>
-    <li>Bring a backup: the design-case numbers are all on this page, so any question can be answered from Sections 3–4 without the sliders.</li>
+    <li>Bring a backup: the design-case numbers are all on this page, so any question can be answered from Sections 2 and 4 without the sliders.</li>
   </ul>
 
   <h3 style="margin-top:26px">Submission checklist — how this page maps to the rubric</h3>
   <ul class="checklist">
-    <li><strong>1 · Public website demo/documentation</strong> — this page: interactive demo (Section 1) + full documentation (Sections 2–4).</li>
+    <li><strong>1 · Public website demo/documentation</strong> — this page: interactive demo (Section 3) + full documentation (Sections 1–2 and 4).</li>
     <li class="open"><strong>2 · YouTube video linked, practice transcript + AI critique in comments</strong> — pending Ethan's recording/upload; prompt and instructions are in Sections 6–7.</li>
     <li class="open"><strong>3 · Verbatim auto-generated transcript on the website</strong> — placeholder in Section 7, to be pasted after upload.</li>
-    <li><strong>4 · Presentation/documentation with AI process, technical detail, reflection, attribution</strong> — Sections 5, 3, 8, and 9.</li>
+    <li><strong>4 · Presentation/documentation with AI process, technical detail, reflection, attribution</strong> — Sections 5, 2, 8, and 9.</li>
     <li class="open"><strong>5 · Two-model comparison with justified accept/reject decisions</strong> — set up in Section 6 (prompt, workflow, decision-log worksheet with my preliminary views); completed when Ethan runs the critique in a second model and finalizes the log.</li>
     <li><strong>6 · Attribution &amp; contributions</strong> — Section 9; individual submission.</li>
     <li class="open"><strong>7 · In-class presentations</strong> — scheduled per course; see above.</li>
@@ -1026,7 +1040,7 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
 </section>
 
 <!-- ============ 9. ATTRIBUTION ============ -->
-<section id="attribution">
+<section id="attribution" role="tabpanel" aria-labelledby="tab-attribution" hidden>
   <p class="kicker">Section 9 · Attribution &amp; references</p>
   <h2>Who did what</h2>
   <p><strong>Individual submission — Ethan (sole member).</strong> Submitted individually (maximum 50 points basis). All direction, decisions, and final responsibility are Ethan's.</p>
@@ -1189,6 +1203,64 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
     else { document.getElementById("copyMsg").textContent=" Select the text above and copy manually."; }
   }); }
   render();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var bar=document.getElementById("tabbar");
+  function panelFor(tab){ return document.getElementById(tab.getAttribute("aria-controls")); }
+  function activate(tab){
+    tabs.forEach(function(t){
+      var on=(t===tab);
+      t.setAttribute("aria-selected",on?"true":"false");
+      t.tabIndex=on?0:-1;
+      var p=panelFor(t); if(p) p.hidden=!on;
+    });
+  }
+  function setHash(id){ try{ history.replaceState(null,"","#"+id); }catch(e){} }
+  function activatePanel(panel){
+    for(var k=0;k<tabs.length;k++){
+      if(tabs[k].getAttribute("aria-controls")===panel.id){ activate(tabs[k]); return tabs[k]; }
+    }
+    return null;
+  }
+  tabs.forEach(function(tab,i){
+    tab.addEventListener("click",function(){
+      activate(tab); setHash(panelFor(tab).id);
+      if(bar) window.scrollTo(0,bar.offsetTop);
+    });
+    tab.addEventListener("keydown",function(e){
+      var j=null;
+      if(e.key==="ArrowRight") j=(i+1)%tabs.length;
+      else if(e.key==="ArrowLeft") j=(i-1+tabs.length)%tabs.length;
+      else if(e.key==="Home") j=0;
+      else if(e.key==="End") j=tabs.length-1;
+      if(j!==null){ e.preventDefault(); activate(tabs[j]); tabs[j].focus(); setHash(panelFor(tabs[j]).id); }
+    });
+  });
+  /* In-page links (e.g. the theory contents) whose target sits in a hidden
+     panel: switch to that panel first, then let the anchor jump happen. */
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var id=a.getAttribute("href").slice(1); if(!id) return;
+    var el=document.getElementById(id); if(!el||!el.closest) return;
+    var panel=el.closest('section[role="tabpanel"]');
+    if(panel&&panel.hidden) activatePanel(panel);
+  });
+  /* Open on the tab named by the URL hash, if any. */
+  (function(){
+    var h=window.location.hash?window.location.hash.slice(1):"";
+    if(!h) return;
+    var el=document.getElementById(h); if(!el) return;
+    var panel=(el.getAttribute&&el.getAttribute("role")==="tabpanel")?el
+      :(el.closest?el.closest('section[role="tabpanel"]'):null);
+    if(!panel) return;
+    activatePanel(panel);
+    if(panel.id!==h) window.setTimeout(function(){ el.scrollIntoView(); },60);
+  })();
 })();
 </script>
 </body>
