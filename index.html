@@ -1192,9 +1192,9 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
 <!-- ============ 7. PRESENTATION ============ -->
 <section id="presentation" role="tabpanel" aria-labelledby="tab-presentation" hidden>
   <style>
-    .videoframe{aspect-ratio:16/9;border:2px dashed var(--warn);border-radius:12px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;margin-top:12px}
-    .videoframe .vf-label{font-weight:800;font-size:19px}
-    .videoframe .vf-link{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--ink2);border:1px dashed var(--line);border-radius:8px;padding:7px 12px;background:var(--surface);max-width:100%;overflow-wrap:anywhere}
+    .videoembed{margin-top:12px}
+    .videoembed iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+    .videoembed .vf-link{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--ink2);margin-top:10px;overflow-wrap:anywhere}
     .slidelist{margin:10px 0 0;padding-left:22px}
     .slidelist li{margin-bottom:6px}
   </style>
@@ -1204,10 +1204,9 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
   <div class="grid2" style="margin-top:18px">
     <div class="card">
       <h3>YouTube presentation video</h3>
-      <div class="videoframe" role="img" aria-label="Empty 16:9 placeholder frame where the YouTube presentation video will go">
-        <span class="vf-label">YouTube presentation video goes here</span>
-        <span class="small">Ethan will paste the YouTube link here once the video is uploaded — the embedded video will play in this 16:9 frame.</span>
-        <span class="vf-link">Video link: [paste YouTube link here]</span>
+      <div class="videoembed">
+        <iframe src="https://www.youtube.com/embed/zUQlryOPs9w" title="Pneumatic launch project — presentation video on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p class="vf-link">Watch on YouTube: <a href="https://youtu.be/zUQlryOPs9w">https://youtu.be/zUQlryOPs9w</a></p>
       </div>
     </div>
     <div class="card">
@@ -1228,23 +1227,86 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
     </div>
   </div>
 
-  <div class="grid2" style="margin-top:18px">
-    <div class="card">
-      <h3>Presentation script outline (~8 minutes)</h3>
-      <ul>
-        <li><strong>0:00 Hook</strong> — 78 mph in 1.8 s on Maxx Force: where does that power come from? Not the compressor.</li>
-        <li><strong>0:45 The system</strong> — present the system flow chart (Section 1).</li>
-        <li><strong>1:45 Live demo</strong> — run the sliders; show the 0.15 m line mistake and the compressor-vs-peak power gap.</li>
-        <li><strong>4:00 Calculations</strong> — the six steps, assumptions stated out loud, including the −36 °C expansion cooling.</li>
-        <li><strong>5:30 Validation</strong> — Maxx Force comparison: same speed, gentler acceleration, plausible pressures.</li>
-        <li><strong>6:15 AI process</strong> — two models, the critique, and the decisions I accepted/rejected and why.</li>
-        <li><strong>7:15 Close</strong> — what I learned, what I'd do next (Section 8).</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Verbatim YouTube auto-generated transcript</h3>
-      <p class="small">[Placeholder — after uploading the presentation to YouTube, open the video → "…more" → "Open transcript," copy the auto-generated text exactly as generated, and paste it here unedited, as requirement 3 specifies a verbatim transcript.]</p>
-    </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Practice transcript</h3>
+      <div style="white-space:pre-wrap;font-size:14.5px;line-height:1.65">0:05 5 seconds did my AI project on pneumatic uh launch launching. Uh I got
+0:11 11 seconds this idea from uh Max Force uh in Great America Six Flags Great America uh in Gurnie, Illinois. Uh I went there as a
+0:20 20 seconds kid and I was really intrigued with how the whole system works. uh max force uh goes from 78 mph to to goes to 78 mph in
+0:30 30 seconds 1.8 seconds. Um but where does that power come from? Uh it being pneumatic means it's not hydraulic like uh King
+0:37 37 seconds Da. It just it uses a bunch of air and launches um the car the train as fast as possible.
+0:46 46 seconds Uh so uh we're going to assume that a 7 7,500 kg train uh must reach uh about
+0:53 53 seconds about 35 m/s in 3 seconds. Uh that is
+1:00 1 minute uh about 3 1/2 megawatts of peak mechanical power uh sustained for under 3 seconds and transient uh practical
+1:09 1 minute, 9 seconds compressor deliver the transient no practical compressor delivers directly
+1:17 1 minute, 17 seconds the the design uh therefore of max force uh doubles uh therefore decouples charge from
+1:23 1 minute, 23 seconds discharge in time of 305 kW compressor uh over 90 seconds and stored air to charges in 2.8 seconds. A peak to
+1:32 1 minute, 32 seconds average power ratio of about 11 to 1.
+1:42 1 minute, 42 seconds Uh max force is goes extremely fast, extremely quick. It actually uh they might increased it recently. It actually
+1:49 1 minute, 49 seconds goes maybe to 82 mph to keep the title of the fastest uh launch coaster in America and in the world. Uh it opened in 2019.
+2:01 2 minutes, 1 second Um again it it it hits about 200 2gs on acceleration. Uh so it is it is a fun ride.
+2:09 2 minutes, 9 seconds Uh so the system flowchart we go from ambient air uh into a compressor uh into a receiver that uh stores the uh
+2:19 2 minutes, 19 seconds usable pressure that gets to about 1.2 megap pascals. Um and then we go to the
+2:26 2 minutes, 26 seconds launch valves uh this which uh is the thing that launches it uh to the supply line uh using a uh the Darcy Ybos
+2:35 2 minutes, 35 seconds equation to get minor losses. um when for a cylinder piston uh designed to thrust to the cast car train. So how the
+2:43 2 minutes, 43 seconds how um how it launches is basically if you sit in the front row you'll see like basically a pulley system with wheels in front that pulls the train forward uh as it speeds up.
+2:57 2 minutes, 57 seconds Uh we have uh we have four balances. Uh we have a general balance uh we have a momentum
+3:05 3 minutes, 5 seconds balance we have a foundation balance and we have a pressure and viscosity balance
+3:11 3 minutes, 11 seconds for the for the for the air. Uh so what we have to worry about uh when
+3:20 3 minutes, 20 seconds we're when this coaster is being launched is we have to worry about train dynamics. Uh whether that be how the air flows over the train we have to get uh
+3:28 3 minutes, 28 seconds worry about the kinetic energy of the train. Uh we have to do air per launch.
+3:31 3 minutes, 31 seconds Um we have to get we want the ideal amount of air to push that train up and up into its uh inverted uh launch. Uh we
+3:41 3 minutes, 41 seconds need uh we need the piston uh the receiver supply line compressor. Uh we
+3:48 3 minutes, 48 seconds have the flow regime. Uh do we want we know it's going to be turbulent flow um going through uh with how much air and how much force is uh we want the drag.
+3:58 3 minutes, 58 seconds We need to worry about drag. Uh we need to know choked flow check. And then we have the bugham bug kingham pi. Uh
+4:10 4 minutes, 10 seconds and then here's a worked example. Um we have acceleration is about 12 1/2 m/s.
+4:16 4 minutes, 16 seconds Uh which and then we have uh s which I was trying to train trying is
+4:24 4 minutes, 24 seconds about 49 m to get up to speed. That's the bit the distance. Uh we have then force which is going to be 93.8 kons. Uh
+4:32 4 minutes, 32 seconds we have force displace which is about 90 force distance sorry which is about 98.8 kons. Uh we have kinetic energy. Uh we
+4:39 4 minutes, 39 seconds have pressure at the peak. Uh we have and then on the right there we have the equations for each and each of these steps can be followed
+4:48 4 minutes, 48 seconds in more depth in and on the website uh which there is a link below.
+4:56 4 minutes, 56 seconds So the train is about 7,500 kg ideally.
+5:00 5 minutes Uh so we would need to give it a thrust about 9 98.8 kons uh with a 5 kon drag
+5:08 5 minutes, 8 seconds allowance uh which g which we would need about 5
+5:15 5 minutes, 15 seconds 4.59 mega of kinetic energy uh which and a 3.46 46 megawatt peak to a 1.73 megawatt average.
+5:27 5 minutes, 27 seconds Uh for the piston we need a diameter piston of about 04 uh an area of about 0.1
+5:35 5 minutes, 35 seconds uh to give us a point basically one uh megapascal gauge.
+5:42 5 minutes, 42 seconds And then we and then this we have the air receiver line and valve and recharge time.
+5:50 5 minutes, 50 seconds We on the website we also have I also have a live demo uh where you can see sliders if you adjust the train weight
+5:57 5 minutes, 57 seconds uh and how much power input that would take to uh get the train up to its 81 or
+6:03 6 minutes, 3 seconds 80 mph uh speed uh or at when it opened at 78 mph in about 1.8 seconds.
+6:16 6 minutes, 16 seconds uh the validation uh same speed as uh lower severity. This design reaches the same turnable speed
+6:24 6 minutes, 24 seconds as max force and the reference rides uh one 2gs is the uh um is 2.8 seconds
+6:31 6 minutes, 31 seconds against 1.8 seconds. The cylinder symbol cylinder pressure of 1 megap pascal gauge sits with a standard industrial
+6:39 6 minutes, 39 seconds compression air practice of uh 3.0 0 megap pascals
+6:46 6 minutes, 46 seconds absolute storage pressure is uh standard pressure vessel cast.
+6:52 6 minutes, 52 seconds So this is just a design against uh max force. I use it as a standard. Uh max
+6:58 6 minutes, 58 seconds force is is there's a lot of issues with uh pneumatic uh flow. They break down quite easily since there is so much
+7:06 7 minutes, 6 seconds power and air that goes through those those pipes and cylinders.
+7:10 7 minutes, 10 seconds Uh for the AI process, I I used uh Muse uh for the majority of everything creating and building
+7:19 7 minutes, 19 seconds everything on the website. I cretailed it to what I wanted. I used engineering uh skill to um to for all the wording. I
+7:28 7 minutes, 28 seconds had to specifically like change up multiple things uh cuz it just it it had a really struggle time in in a couple
+7:36 7 minutes, 36 seconds things. And then I used uh chatbt as a independent review and I made some corrections based on uh off of chatbt that it gave.
+7:49 7 minutes, 49 seconds So what I learned is the receiver not the compressor delivers the launch. uh line loss scales about D to the -4.14
+7:58 7 minutes, 58 seconds and in short line minor loss dominate uh 105 kilopascals of the 120 total kil
+8:06 8 minutes, 6 seconds kilop pascals with a custress working fluid the mass balance sizes the receiver and every passage needs a mock and choke check.
+8:16 8 minutes, 16 seconds Uh thank you.</div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Feedback on the practice transcript</h3>
+    <p><strong>The numbers are nearly all right.</strong> You hit the core design case cleanly: 7,500 kg train, 35 m/s target, 3.46 MW peak and 1.73 MW average power, 98.8 kN design thrust with the 5 kN drag allowance, 4.59 MJ kinetic energy, 0.36 m piston at about 1 MPa gauge, 305 kW compressor over a 90 s recharge, the ~11:1 peak-to-average ratio, 105 kPa of the 120 kPa total loss coming from minor losses, and the D<sup>−4.14</sup> line-loss scaling. The structure is good too — hook, system, balances, worked example, demo, validation, AI process, close — and it lands in about eight minutes.</p>
+    <p><strong>Fix these before the final take:</strong></p>
+    <ul>
+      <li><strong>“Maybe to 82 mph” (1:49)</strong> — Maxx Force’s top speed is still 78 mph. Don’t claim an increase without a source; cut that aside or verify it first.</li>
+      <li><strong>“35 m/s in 3 seconds” (0:53)</strong> — the design is 2.8 s everywhere else on the site. Keep it consistent and say 2.8 s.</li>
+      <li><strong>“Foundation balance” (3:05)</strong> — that should be <em>mechanical energy balance</em>. The four are the general balance, momentum, mechanical energy, and pressure/viscosity.</li>
+      <li><strong>“Darcy Ybos equation” (2:26)</strong> — it’s the <em>Darcy–Weisbach</em> equation. Worth a slow, deliberate pass on that name in the final take.</li>
+      <li><strong>“Receiver … gets to about 1.2 megapascals” (2:19)</strong> — 1.2 MPa abs is the <em>end-of-launch</em> receiver pressure, not the storage pressure. The receiver is charged to 3.0 MPa abs — say which pressure you mean.</li>
+      <li><strong>“They break down quite easily” (6:58)</strong> — that’s an unsupported claim about pneumatic systems. Soften it (“the high pressures and fast cycling put real stress on valves and seals”) or cite a source.</li>
+      <li><strong>“Inverted launch” (3:31)</strong> — misleading. The launch itself isn’t inverted; the inversions come after the launch. Say “up into the layout” instead.</li>
+      <li><strong>Garbled terms and units throughout</strong> — “cast car” is <em>catch car</em>, “kons / kon” is <em>kN</em>, and “mega” needs its unit every time (<em>MJ</em> for energy, <em>MW</em> for power). The numbers behind them are right; the spoken units just need enunciating — “98.8 kilonewtons,” “4.59 megajoules,” “3.46 megawatts.”</li>
+    </ul>
+    <p>None of these need a rethink of the talk — they’re wording fixes on a solid run-through. Do one more practice pass hitting just those eight spots and you’re ready to record the final.</p>
   </div>
 </section>
 
@@ -1278,7 +1340,7 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
 
   <h3 style="margin-top:26px">In-class presentation (requirement 7)</h3>
   <ul class="checklist">
-    <li class="open">Presenting in class on the last day of class and at the scheduled final exam time/location — this website is the presentation: open it, run the demo live, and follow the script outline in Section 7.</li>
+    <li class="open">Presenting in class on the last day of class and at the scheduled final exam time/location — this website is the presentation: open it, run the demo live, and walk through the sections in order.</li>
     <li>Bring a backup: the design-case numbers are all on this page, so any question can be answered from Sections 2 and 4 without the sliders.</li>
   </ul>
 
