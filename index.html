@@ -214,7 +214,7 @@ tr.hl td{background:var(--chip);font-weight:600}
   .stack-table td.num{white-space:normal}
   .stack-table td::before{content:attr(data-l);font-weight:600;text-align:left;color:var(--ink2);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 }
-.eq{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;font-family:"IBM Plex Mono",monospace;font-size:14.5px;line-height:1.9;overflow-x:auto;margin:14px 0}
+.eq{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:18px;line-height:1.9;overflow-x:auto;margin:14px 0;padding:4px 2px}
 .eq .c{opacity:.6}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:820px){ .grid2{grid-template-columns:1fr} }
@@ -317,10 +317,10 @@ svg text{font-family:"IBM Plex Mono",monospace}
     .calcblock .eq{margin:10px 0}
     .boxed{border:2px solid var(--accent);border-radius:9px;padding:10px 14px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;margin:10px 0;background:var(--surface2)}
     .pe{font-size:15px;color:var(--ink2);margin:2px 0 12px}
-    .dual{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 20px 12px;margin:10px 0;font-family:"IBM Plex Mono",monospace}
+    .dual{color:var(--ink);padding:6px 2px 2px;margin:10px 0;font-family:"IBM Plex Mono",monospace}
     .dual-head{display:grid;grid-template-columns:30px 1fr 1fr;gap:0 18px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.65;padding-bottom:9px;border-bottom:1px solid rgba(128,160,175,.35)}
     .dual-head span:first-child{grid-column:2}
-    .dual-row{display:grid;grid-template-columns:30px 1fr 1fr;gap:0 18px;padding:9px 0;border-bottom:1px dashed rgba(128,160,175,.22);font-size:14px;line-height:1.65;align-items:start}
+    .dual-row{display:grid;grid-template-columns:30px 1fr 1fr;gap:0 18px;padding:9px 0;border-bottom:1px dashed rgba(128,160,175,.22);font-size:16px;line-height:1.65;align-items:start}
     .dual-row:last-child{border-bottom:none}
     .dual-row .dn{font-weight:700;color:var(--accent-ink);opacity:.95}
     @media (prefers-color-scheme: dark){ .dual-row .dn{color:#fdba74} }
@@ -329,8 +329,8 @@ svg text{font-family:"IBM Plex Mono",monospace}
     @media (max-width:700px){
       .dual{padding:14px 14px 10px}
       .dual-head{display:none}
-      .dual-row{grid-template-columns:26px 1fr;font-size:13.5px}
-      .dual-row .dsym{grid-column:2;opacity:.65;font-size:12.5px;padding-top:2px}
+      .dual-row{grid-template-columns:26px 1fr;font-size:15px}
+      .dual-row .dsym{grid-column:2;opacity:.65;font-size:14px;padding-top:2px}
       .dual-row .dsym::before{content:"General form: ";text-transform:uppercase;letter-spacing:.07em;font-size:10.5px}
     }
     .pe b{color:var(--ink)}
@@ -375,8 +375,8 @@ svg text{font-family:"IBM Plex Mono",monospace}
     .meb-led.loss .lh{color:var(--accent-ink)}
     .meb-led.loss .hl-eq{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13.5px;line-height:2;margin:2px 0 6px}
     .meb-led.loss p{font-size:12.5px;line-height:1.5;color:var(--ink2);margin:0}
-    .meb-eq{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 20px 13px;margin-top:18px;font-family:"IBM Plex Mono",monospace;text-align:center}
-    .meb-eq .eqline{font-size:15.5px;line-height:2.2}
+    .meb-eq{color:var(--ink);padding:8px 2px 4px;margin-top:18px;font-family:"IBM Plex Mono",monospace;text-align:center}
+    .meb-eq .eqline{font-size:18px;line-height:2.2}
     .meb-eq .eqnotes{font-family:"Archivo",system-ui,sans-serif;font-size:13px;line-height:1.55;opacity:.85;margin-top:9px;text-align:left}
     .meb-cap{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--ink2)}
     .meb-cap span b{color:var(--ink)}
@@ -428,7 +428,6 @@ svg text{font-family:"IBM Plex Mono",monospace}
 <span class="frac"><span class="fn">d</span><span class="fdn">dt</span></span> ∫<sub>CV</sub> ρ dV + Σṁ<sub>out</sub> − Σṁ<sub>in</sub> = 0 &nbsp;&nbsp;[integral mass balance]<br>
 Steady, one stream: &nbsp;ṁ = ρ·A·v = constant &nbsp;&nbsp;[continuity — Steps 3 &amp; 5]<br>
 Unsteady receiver: &nbsp;<span class="frac"><span class="fn">d(m)</span><span class="fdn">dt</span></span> = ṁ<sub>in</sub> − ṁ<sub>out</sub> &nbsp;&nbsp;[launch: ṁ<sub>in</sub> = 0 — Step 4 · recharge: ṁ<sub>out</sub> = 0 — Step 6]</div>
-    <p class="boxed">Symbolic results: ṁ = ρ·A·v (steady) · <span class="frac"><span class="fn">d(m)</span><span class="fdn">dt</span></span> = ṁ<sub>in</sub> − ṁ<sub>out</sub> (receiver)</p>
   </div>
 
   <h3>Foundation B — Momentum balance: integral form, Cauchy, Navier–Stokes</h3>
@@ -442,7 +441,6 @@ Unsteady receiver: &nbsp;<span class="frac"><span class="fn">d(m)</span><span cl
 ρ(<span class="frac"><span class="fn">∂<b>v</b></span><span class="fdn">∂t</span></span> + <b>v</b>·∇<b>v</b>) = −∇p + ∇·<b>τ</b> + ρ<b>g</b> &nbsp;&nbsp;[Cauchy equation]<br>
 ρ(<span class="frac"><span class="fn">∂<b>v</b></span><span class="fdn">∂t</span></span> + <b>v</b>·∇<b>v</b>) = −∇p + μ∇²<b>v</b> + ρ<b>g</b> &nbsp;&nbsp;[Navier–Stokes, Newtonian fluid]<br>
 Simplified (steady snapshot, 1-D, constant area, ρg dropped in line): &nbsp;ΣF = m·a &nbsp;·&nbsp; F = p·A</div>
-    <p class="boxed">Symbolic results: integral balance → Cauchy → Navier–Stokes → ΣF = m·a (Step 1) and F = p·A (Step 2)</p>
   </div>
 
   <h3>Foundation C — Mechanical energy balance (engineering Bernoulli)</h3>
@@ -492,7 +490,6 @@ Simplified (steady snapshot, 1-D, constant area, ρg dropped in line): &nbsp;ΣF
     <div class="eq"><span class="frac"><span class="fn">p₁</span><span class="fdn">ρg</span></span> + α₁<span class="frac"><span class="fn">v₁²</span><span class="fdn">2g</span></span> + z₁ + h<sub>machine</sub> = <span class="frac"><span class="fn">p₂</span><span class="fdn">ρg</span></span> + α₂<span class="frac"><span class="fn">v₂²</span><span class="fdn">2g</span></span> + z₂ + h<sub>L</sub> &nbsp;&nbsp;[mechanical energy, head form]<br>
 h<sub>L</sub> = [ f·(<span class="frac"><span class="fn">L</span><span class="fdn">D</span></span>) + ΣK ]·<span class="frac"><span class="fn">v²</span><span class="fdn">2g</span></span> &nbsp;&nbsp;[head loss — Step 5]<br>
 Per unit mass: &nbsp;<span class="frac"><span class="fn">Δp</span><span class="fdn">ρ</span></span> + Δ(<span class="frac"><span class="fn">v²</span><span class="fdn">2</span></span>) + gΔz = w<sub>in</sub> − e<sub>loss</sub> &nbsp;&nbsp;[w<sub>in</sub> = compressor work, Step 6; Δz ≈ 0]</div>
-    <p class="boxed">Symbolic result: stored pressure energy → train KE − line friction loss − drag work</p>
   </div>
 
   <h3>Foundation D — Pressure: fluid statics, gauge vs. absolute</h3>
@@ -505,7 +502,6 @@ Per unit mass: &nbsp;<span class="frac"><span class="fn">Δp</span><span class="
     <div class="eq"><span class="frac"><span class="fn">dp</span><span class="fdn">dz</span></span> = −ρg &nbsp;&nbsp;[fluid statics — variation negligible across each component]<br>
 p<sub>abs</sub> = p<sub>gauge</sub> + p<sub>atm</sub><br>
 ρ = <span class="frac"><span class="fn">p<sub>abs</sub></span><span class="fdn">R·T</span></span> &nbsp;&nbsp;[ideal-gas law — absolute pressure only]</div>
-    <p class="boxed">Symbolic results: p<sub>abs</sub> = p<sub>gauge</sub> + p<sub>atm</sub> · gas law takes p<sub>abs</sub>, force balance takes p<sub>gauge</sub></p>
   </div>
 
   <h3 id="t-steps">Step 1 — Train dynamics</h3>
@@ -523,7 +519,6 @@ F<sub>d</sub> = F + F<sub>drag</sub><br>
 KE = <span class="frac"><span class="fn">1</span><span class="fdn">2</span></span>·m·v²<br>
 W = F<sub>d</sub>·s<br>
 P<sub>peak</sub> = F<sub>d</sub>·v &nbsp;·&nbsp; P<sub>avg</sub> = <span class="frac"><span class="fn">W</span><span class="fdn">t</span></span></div>
-    <p class="boxed">Symbolic results: a = <span class="frac"><span class="fn">v</span><span class="fdn">t</span></span> · s = <span class="frac"><span class="fn">v·t</span><span class="fdn">2</span></span> · F<sub>d</sub> = m·a + F<sub>drag</sub> · KE = <span class="frac"><span class="fn">1</span><span class="fdn">2</span></span>·m·v² · W = F<sub>d</sub>·s · P<sub>peak</sub> = F<sub>d</sub>·v</p>
   </div>
 
   <h3>Step 2 — Piston: pressure into thrust</h3>
@@ -537,7 +532,6 @@ P<sub>peak</sub> = F<sub>d</sub>·v &nbsp;·&nbsp; P<sub>avg</sub> = <span class
     <div class="eq">F = p·A &nbsp;→&nbsp; A = <span class="frac"><span class="fn">F<sub>d</sub></span><span class="fdn">p</span></span> &nbsp;·&nbsp; p<sub>gauge</sub> = <span class="frac"><span class="fn">F<sub>d</sub></span><span class="fdn">A</span></span><br>
 A = <span class="frac"><span class="fn">π·D²</span><span class="fdn">4</span></span> &nbsp;→&nbsp; D = √(<span class="frac"><span class="fn">4A</span><span class="fdn">π</span></span>)<br>
 p<sub>abs</sub> = p<sub>gauge</sub> + p<sub>atm</sub></div>
-    <p class="boxed">Symbolic results: A = <span class="frac"><span class="fn">F<sub>d</sub></span><span class="fdn">p<sub>gauge</sub></span></span> · D = √(<span class="frac"><span class="fn">4A</span><span class="fdn">π</span></span>) · p<sub>abs</sub> = p<sub>gauge</sub> + p<sub>atm</sub></p>
   </div>
 
   <h3>Step 3 — Air per launch</h3>
@@ -553,7 +547,6 @@ p<sub>abs</sub> = p<sub>gauge</sub> + p<sub>atm</sub></div>
 m<sub>air</sub> = ρ·V<br>
 Q<sub>peak</sub> = A·v<br>
 ṁ<sub>peak</sub> = ρ·Q<sub>peak</sub> = ρ·A·v &nbsp;·&nbsp; ṁ<sub>avg</sub> = <span class="frac"><span class="fn">m<sub>air</sub></span><span class="fdn">t</span></span></div>
-    <p class="boxed">Symbolic results: V = A·s · ρ = <span class="frac"><span class="fn">p<sub>abs</sub></span><span class="fdn">R·T</span></span> · m<sub>air</sub> = ρ·V · ṁ<sub>peak</sub> = ρ·A·v</p>
   </div>
 
   <h3>Step 4 — Receiver sizing</h3>
@@ -566,7 +559,6 @@ Q<sub>peak</sub> = A·v<br>
     <h4>Calculation — Step 4 (symbols only)</h4>
     <div class="eq">m<sub>air</sub> = <span class="frac"><span class="fn">(p<sub>1</sub> − p<sub>2</sub>)·V<sub>tank</sub></span><span class="fdn">R·T</span></span><br>
 → V<sub>tank</sub> = <span class="frac"><span class="fn">m<sub>air</sub>·R·T</span><span class="fdn">p<sub>1</sub> − p<sub>2</sub></span></span></div>
-    <p class="boxed">Symbolic result: V<sub>tank</sub> = <span class="frac"><span class="fn">m<sub>air</sub>·R·T</span><span class="fdn">p<sub>1</sub> − p<sub>2</sub></span></span></p>
   </div>
 
   <h3>Step 5 — Supply-line sizing</h3>
@@ -584,7 +576,6 @@ Re = <span class="frac"><span class="fn">ρ·v·D</span><span class="fdn">μ</sp
 ΔP<sub>f</sub> = f·(<span class="frac"><span class="fn">L</span><span class="fdn">D</span></span>)·(<span class="frac"><span class="fn">ρv²</span><span class="fdn">2</span></span>) &nbsp;&nbsp;[Darcy–Weisbach]<br>
 ΔP<sub>minor</sub> = ΣK·(<span class="frac"><span class="fn">ρv²</span><span class="fdn">2</span></span>)<br>
 ΔP<sub>total</sub> = ΔP<sub>f</sub> + ΔP<sub>minor</sub></div>
-    <p class="boxed">Symbolic results: v = <span class="frac"><span class="fn">ṁ<sub>peak</sub></span><span class="fdn">ρ<sub>line</sub>·A<sub>line</sub></span></span> · ΔP<sub>total</sub> = [ f·(<span class="frac"><span class="fn">L</span><span class="fdn">D</span></span>) + ΣK ]·(<span class="frac"><span class="fn">ρv²</span><span class="fdn">2</span></span>)</p>
   </div>
 
   <h3>Step 5, continued — Where f comes from: Colebrook, Haaland, and the Moody chart</h3>
@@ -598,7 +589,6 @@ Re = <span class="frac"><span class="fn">ρ·v·D</span><span class="fdn">μ</sp
 <span class="frac"><span class="fn">1</span><span class="fdn">√f</span></span> = −1.8·log<sub>10</sub>[ <span class="frac"><span class="fn">(<span class="frac"><span class="fn">ε</span><span class="fdn">D</span></span>)</span><span class="fdn">3.7</span></span><sup>1.11</sup> + <span class="frac"><span class="fn">6.9</span><span class="fdn">Re</span></span> ] &nbsp;&nbsp;[Haaland — explicit approximation, used in Step 5]<br>
 Moody chart: &nbsp;f = chart reading at (Re, ε/D) &nbsp;·&nbsp; fully rough limit: f = f(<span class="frac"><span class="fn">ε</span><span class="fdn">D</span></span>) only<br>
 L<sub>eq</sub> = <span class="frac"><span class="fn">K·D</span><span class="fdn">f</span></span> per fitting &nbsp;→&nbsp; ΔP = f·[<span class="frac"><span class="fn">L + ΣL<sub>eq</sub></span><span class="fdn">D</span></span>]·(<span class="frac"><span class="fn">ρv²</span><span class="fdn">2</span></span>) &nbsp;&nbsp;[equivalent-length form of ΣK]</div>
-    <p class="boxed">Symbolic results: f = f(Re, ε/D) via Colebrook/Haaland/Moody · ΣK ⇔ ΣL<sub>eq</sub> with L<sub>eq</sub> = <span class="frac"><span class="fn">K·D</span><span class="fdn">f</span></span></p>
   </div>
 
   <h3>Step 6 — Compressor, recharge, expansion cooling</h3>
@@ -614,7 +604,6 @@ E<sub>comp</sub> = w · m<sub>air</sub><br>
 P<sub>comp</sub> = <span class="frac"><span class="fn">E<sub>comp</sub></span><span class="fdn">t<sub>recharge</sub></span></span><br>
 T<sub>2</sub> = T<sub>1</sub>·(<span class="frac"><span class="fn">p<sub>abs</sub></span><span class="fdn">p<sub>1</sub></span></span>)<sup><span class="frac"><span class="fn">n−1</span><span class="fdn">n</span></span></sup> &nbsp;&nbsp;[expansion cooling]<br>
 s(y; φ) = <span class="frac"><span class="fn">∂ ln y</span><span class="fdn">∂ ln φ</span></span> &nbsp;&nbsp;[normalised sensitivity]</div>
-    <p class="boxed">Symbolic results: E<sub>comp</sub> = w·m<sub>air</sub> · P<sub>comp</sub> = <span class="frac"><span class="fn">E<sub>comp</sub></span><span class="fdn">t<sub>recharge</sub></span></span> · T<sub>2</sub> = T<sub>1</sub>·(<span class="frac"><span class="fn">p<sub>abs</sub></span><span class="fdn">p<sub>1</sub></span></span>)<sup><span class="frac"><span class="fn">n−1</span><span class="fdn">n</span></span></sup></p>
   </div>
 
   <h3 id="t-steps2">Step 7 — Viscosity and flow regime: why this flow is turbulent</h3>
@@ -628,7 +617,6 @@ s(y; φ) = <span class="frac"><span class="fn">∂ ln y</span><span class="fdn">
 Re = <span class="frac"><span class="fn">ρ·v·D</span><span class="fdn">μ</span></span> &nbsp;&nbsp;[inertial ÷ viscous forces]<br>
 Laminar only: &nbsp;ΔP = <span class="frac"><span class="fn">32·μ·L·v</span><span class="fdn">D²</span></span> &nbsp;·&nbsp; f = <span class="frac"><span class="fn">64</span><span class="fdn">Re</span></span> &nbsp;&nbsp;[Hagen–Poiseuille — does not apply here]<br>
 Turbulent (this design): &nbsp;ΔP from Darcy–Weisbach with f(Re, ε/D) &nbsp;&nbsp;[Step 5]</div>
-    <p class="boxed">Symbolic results: τ = μ·(<span class="frac"><span class="fn">du</span><span class="fdn">dy</span></span>) · regime set by Re · turbulent → Darcy–Weisbach, not Hagen–Poiseuille</p>
   </div>
 
   <h3>Step 8 — Drag on the train: the allowance, calculated</h3>
@@ -640,7 +628,6 @@ Turbulent (this design): &nbsp;ΔP from Darcy–Weisbach with f(Re, ε/D) &nbsp;
     <h4>Calculation — Step 8 (symbols only)</h4>
     <div class="eq">F<sub>drag</sub> = <span class="frac"><span class="fn">1</span><span class="fdn">2</span></span>·ρ<sub>air</sub>·v²·C<sub>d</sub>·A<sub>front</sub> &nbsp;&nbsp;[drag on a submerged body]<br>
 F<sub>d</sub> = m·a + F<sub>drag</sub> &nbsp;&nbsp;[feeds Step 1 — design thrust unchanged]</div>
-    <p class="boxed">Symbolic result: F<sub>drag</sub> = <span class="frac"><span class="fn">1</span><span class="fdn">2</span></span>·ρ<sub>air</sub>·v²·C<sub>d</sub>·A<sub>front</sub></p>
   </div>
 
   <h3>Step 9 — Compressible flow: choked-flow check at the launch valve</h3>
@@ -654,7 +641,6 @@ F<sub>d</sub> = m·a + F<sub>drag</sub> &nbsp;&nbsp;[feeds Step 1 — design thr
 Choked if &nbsp;<span class="frac"><span class="fn">p<sub>cyl</sub></span><span class="fdn">p<sub>0</sub></span></span> &lt; <span class="frac"><span class="fn">p*</span><span class="fdn">p<sub>0</sub></span></span><br>
 G* = p<sub>0</sub>·√(<span class="frac"><span class="fn">γ</span><span class="fdn">R·T<sub>0</sub></span></span>)·(1 + <span class="frac"><span class="fn">γ−1</span><span class="fdn">2</span></span>)<sup><span class="frac"><span class="fn">−(γ+1)</span><span class="fdn">2(γ−1)</span></span></sup> &nbsp;&nbsp;[choked mass flux]<br>
 A<sub>valve</sub> = <span class="frac"><span class="fn">ṁ<sub>peak</sub></span><span class="fdn">G*</span></span> &nbsp;·&nbsp; D<sub>valve</sub> = √(<span class="frac"><span class="fn">4·A<sub>valve</sub></span><span class="fdn">π</span></span>)</div>
-    <p class="boxed">Symbolic results: choked when <span class="frac"><span class="fn">p<sub>cyl</sub></span><span class="fdn">p<sub>0</sub></span></span> &lt; (<span class="frac"><span class="fn">2</span><span class="fdn">γ+1</span></span>)<sup><span class="frac"><span class="fn">γ</span><span class="fdn">γ−1</span></span></sup> · A<sub>valve</sub> = <span class="frac"><span class="fn">ṁ<sub>peak</sub></span><span class="fdn">G*</span></span></p>
   </div>
 
   <h3>Step 10 — Dimensional analysis: the Pi groups that run the design</h3>
@@ -667,7 +653,6 @@ A<sub>valve</sub> = <span class="frac"><span class="fn">ṁ<sub>peak</sub></span
     <div class="eq">Π groups from { Δp, ρ, v, D, μ, ε, L, p } in dimensions { M, L, T }:<br>
 Re = <span class="frac"><span class="fn">ρ·v·D</span><span class="fdn">μ</span></span> &nbsp;·&nbsp; M = <span class="frac"><span class="fn">v</span><span class="fdn">c</span></span> &nbsp;·&nbsp; Eu = <span class="frac"><span class="fn">Δp</span><span class="fdn">ρ·v²</span></span> &nbsp;·&nbsp; <span class="frac"><span class="fn">L</span><span class="fdn">D</span></span> &nbsp;·&nbsp; <span class="frac"><span class="fn">ε</span><span class="fdn">D</span></span> &nbsp;·&nbsp; <span class="frac"><span class="fn">p<sub>cyl</sub></span><span class="fdn">p<sub>0</sub></span></span>, <span class="frac"><span class="fn">p₂</span><span class="fdn">p₁</span></span><br>
 Eu = <span class="frac"><span class="fn">1</span><span class="fdn">2</span></span>·[ f·(<span class="frac"><span class="fn">L</span><span class="fdn">D</span></span>) + ΣK ] &nbsp;&nbsp;[the Step 5 loss bracket, in dynamic-pressure units]</div>
-    <p class="boxed">Symbolic results: Re (regime, f) · M (compressibility) · Eu (loss) · <span class="frac"><span class="fn">L</span><span class="fdn">D</span></span> (friction share) · <span class="frac"><span class="fn">ε</span><span class="fdn">D</span></span> (roughness) · pressure ratios (tank, choking)</p>
   </div>
 
   <h3 id="t-assumptions">Assumptions &amp; limits — stated explicitly</h3>
@@ -1103,6 +1088,15 @@ Eu = <span class="frac"><span class="fn">1</span><span class="fdn">2</span></spa
       </tbody>
     </table>
   </div>
+  <h3 style="margin-top:24px">Feedback from ChatGPT — and what I did with it</h3>
+  <div class="plain"><span class="plabel">Second-model feedback</span>
+    <p>ChatGPT checked the live website and gave feedback on the project documentation. It stated two limitations up front:</p>
+    <ul>
+      <li>It does not currently have write access to the GitHub repository, so it cannot publish changes directly to GitHub Pages.</li>
+      <li>Because this project involves a high-pressure pneumatic coaster-launch system, it can help improve the academic documentation, AI-model comparison, rubric coverage, and safety discussion, but not optimize the launcher design or operating parameters.</li>
+    </ul>
+    <p>I reviewed the feedback and applied changes similar to the ones it recommended myself — including uploading the independent review files (<span class="mono">ai-review.html</span> and <span class="mono">pneumatic-launch-reviewed.zip</span>) to the repository myself. The comparison of the two models' documented roles is recorded in Section 6.</p>
+  </div>
 </section>
 
 <!-- ============ 6. COMPARISON ============ -->
@@ -1170,6 +1164,22 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
       </ul>
     </div>
   </div>
+  <h3 style="margin-top:22px">ChatGPT vs. Muse Spark — comparison of documented roles</h3>
+  <p>ChatGPT reviewed the live website and its documented roles are compared with Muse Spark's below. This table records roles only — what each model is documented as having done on this project.</p>
+  <div class="tablewrap">
+    <table class="stack-table">
+      <thead><tr><th>Evaluation category</th><th>Muse Spark</th><th>ChatGPT</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Category">Original project development</td><td data-l="Muse Spark">Primary development model, as documented on this website</td><td data-l="ChatGPT">Independent review</td></tr>
+        <tr><td data-l="Category">Website organization</td><td data-l="Muse Spark">Documented original implementation</td><td data-l="ChatGPT">Identified missing submission elements</td></tr>
+        <tr><td data-l="Category">Rubric evaluation</td><td data-l="Muse Spark">Original project documentation</td><td data-l="ChatGPT">Reviewed all seven requirements</td></tr>
+        <tr><td data-l="Category">AI comparison process</td><td data-l="Muse Spark">Original model to be evaluated</td><td data-l="ChatGPT">Recommended a documented critique process</td></tr>
+        <tr><td data-l="Category">Presentation requirements</td><td data-l="Muse Spark">Original presentation preparation</td><td data-l="ChatGPT">Identified missing video and transcript evidence</td></tr>
+        <tr><td data-l="Category">Final decisions</td><td data-l="Muse Spark">To be documented</td><td data-l="ChatGPT">Recommendations require my review</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small"><strong>Important caveat:</strong> this is a comparison of documented roles, not proof that ChatGPT independently implemented the project or that Muse produced a particular critique. Muse's actual critique should be included before claiming a completed two-model evaluation.</p>
   <p class="small" style="margin-top:12px">Once run, Model B's verbatim critique will be pasted into the YouTube video's comments section alongside the practice transcript, as the submission requirements specify (requirement 2), and the final decisions will replace the preliminary views in the log above.</p>
 </section>
 
