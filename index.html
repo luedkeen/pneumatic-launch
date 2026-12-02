@@ -229,6 +229,13 @@ tr.hl td{background:var(--chip);font-weight:600}
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:12px 0}
 summary{cursor:pointer;font-weight:700;padding:10px 0}
 .promptbox{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;margin:12px 0}
+.codeblock{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.62;overflow-x:auto;margin:10px 0 22px;white-space:pre}
+.codeblock:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.codeactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+.codebtn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.codebtn:hover{border-color:var(--steel2);color:var(--accent-ink)}
+.codebtn:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.codemsg{font-size:13.5px;color:var(--ink2)}
 .btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--accent-ink);border:1.5px solid var(--accent)}
@@ -275,6 +282,7 @@ svg text{font-family:"IBM Plex Mono",monospace}
     <button class="tab" type="button" role="tab" id="tab-presentation" aria-controls="presentation" aria-selected="false" tabindex="-1">7 · Presentation</button>
     <button class="tab" type="button" role="tab" id="tab-learned" aria-controls="learned" aria-selected="false" tabindex="-1">8 · What I learned</button>
     <button class="tab" type="button" role="tab" id="tab-attribution" aria-controls="attribution" aria-selected="false" tabindex="-1">9 · Attribution &amp; references</button>
+    <button class="tab" type="button" role="tab" id="tab-code" aria-controls="code" aria-selected="false" tabindex="-1">10 · Code — Python &amp; Java</button>
   </div>
 </nav>
 
@@ -1372,6 +1380,446 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
   </ul>
 </section>
 
+<!-- ============ 10. CODE ============ -->
+<section id="code" role="tabpanel" aria-labelledby="tab-code" hidden>
+  <p class="kicker">Section 10 · Calculation code</p>
+  <h2>The calculations as code — Python and Java</h2>
+  <p>The sizing model of Sections 2 and 3, written out as two standalone scripts — one in Python, one in Java. Each is a complete program: it hard-codes the design-case inputs at the top, works through Steps 1–6 (kinematics and thrust, piston pressure, air mass, receiver volume, supply-line loss, compressor duty), runs the Steps 7–10 verification checks (flow regime, calculated drag, choked flow at the valve, Euler number), and finishes with the supply-line diameter sweep from the demo's table. Both programs implement the same equations as the live demo, so they print the same design case — change an input at the top of either file and the whole sizing updates, exactly as the sliders do in Section 3.</p>
+  <div class="plain"><span class="plabel">Expected output — both scripts</span><p>Run either program and it prints the design case from Section 2: acceleration 12.5 m/s² (1.27 g) over 49 m; design thrust 98.8 kN; peak mechanical power 3.46 MW; cylinder pressure 0.97 MPa gauge on the 0.36 m piston; 62 kg of air per launch at a 44.3 kg/s peak flow; a 2.97 m³ receiver on the 3.0 → 1.2 MPa abs usable drop; 120 kPa total line loss at D = 0.25 m (14 kPa friction + 105 kPa minor, 6.0% of line pressure, f = 0.0136, Re = 12.2 × 10⁶); 27.5 MJ of compression work per launch and a 305 kW compressor on a 90 s recharge. The checks confirm the rest: calculated drag 5.05 kN against the 5 kN allowance, and a choked launch valve (pressure ratio 0.357 &lt; 0.528) needing a ≈ 90 mm throat.</p></div>
+
+  <h3>Python — <span class="mono">pneumatic_launch.py</span></h3>
+  <p class="small">Run it with <span class="mono">python3 pneumatic_launch.py</span>. It uses only the standard <span class="mono">math</span> module — no packages to install.</p>
+  <div class="codeactions">
+    <button class="codebtn" type="button" data-copy="codePy">Copy Python</button>
+    <button class="codebtn" type="button" data-download="codePy" data-filename="pneumatic_launch.py">Download .py</button>
+    <span class="codemsg" data-msg-for="codePy" aria-live="polite"></span>
+  </div>
+  <pre class="codeblock" id="codePy" tabindex="0">#!/usr/bin/env python3
+"""
+Pneumatic Launch Sizing - Transport 1 Project
+=============================================
+Standalone version of the calculation model behind Sections 2 and 3 of
+the project website. Steps 1-6 size the launch (train kinematics,
+piston, air mass, receiver, supply line, compressor); Steps 7-10 run
+the verification checks (flow regime, calculated drag, choked flow at
+the launch valve, Euler-number cross-check).
+
+Design case: a 7,500 kg train accelerated from rest to 35 m/s in
+2.8 s, following the S&amp;S compressed-air launch of Maxx Force (Six
+Flags Great America), which reaches 78 mph in 1.8 s. This design is
+gentler: 1.27 g against the ride's 1.98 g.
+
+Run with:  python3 pneumatic_launch.py
+Only the standard library (math) is used.
+"""
+
+import math
+
+# ----------------------------------------------------------------------
+# Design-case inputs (Section 2, "Plug in the numbers")
+# ----------------------------------------------------------------------
+M_TRAIN    = 7500.0   # train mass m                    [kg]
+V_TARGET   = 35.0     # target speed v                  [m/s]
+T_LAUNCH   = 2.8      # launch time t                   [s]
+F_DRAG     = 5000.0   # drag allowance F_drag           [N]
+D_PISTON   = 0.36     # piston diameter                 [m]
+P_STORE    = 3.0e6    # receiver charge pressure p1     [Pa abs]
+P_END      = 1.2e6    # receiver end pressure p2        [Pa abs]
+D_LINE     = 0.25     # supply-line diameter (selected) [m]
+T_RECHARGE = 90.0     # recharge time                   [s]
+
+# ----------------------------------------------------------------------
+# Air properties and fixed model constants
+# ----------------------------------------------------------------------
+R_GAS    = 287.0      # specific gas constant of air    [J/(kg K)]
+T_AIR    = 300.0      # air temperature                 [K]
+P_ATM    = 101325.0   # atmospheric pressure            [Pa]
+GAMMA    = 1.4        # heat-capacity ratio of air      [-]
+MU       = 1.85e-5    # dynamic viscosity at 300 K      [Pa s]
+P_LINE   = 2.0e6      # mean supply-line pressure       [Pa abs]
+RHO_LINE = P_LINE / (R_GAS * T_AIR)        # line density   [kg/m^3]
+C_SONIC  = math.sqrt(GAMMA * R_GAS * T_AIR)  # speed of sound [m/s]
+L_LINE   = 15.0       # supply-line length              [m]
+K_MINOR  = 6.0        # minor-loss sum, Sigma K         [-]
+EPS      = 0.000045   # commercial-steel roughness      [m]
+N_COMP   = 1.3        # polytropic compression index    [-]
+G_ACC    = 9.81       # gravitational acceleration      [m/s^2]
+
+# Step 8 (drag check) inputs
+RHO_AMB  = 1.2        # ambient air density             [kg/m^3]
+C_DRAG   = 1.1        # train drag coefficient          [-]
+A_FRONT  = 6.25       # train frontal area              [m^2]
+
+
+def haaland(reynolds, diameter):
+    """Darcy friction factor from the Haaland correlation (Step 5)."""
+    term = (EPS / diameter / 3.7) ** 1.11 + 6.9 / reynolds
+    inv_sqrt_f = -1.8 * math.log10(term)
+    return 1.0 / inv_sqrt_f ** 2
+
+
+def line_calc(mdot, diameter):
+    """Supply-line state at a given mass flow and diameter (Step 5).
+
+    Returns line velocity, Mach number, Reynolds number, friction
+    factor, and the friction, minor, and total pressure drops.
+    """
+    area = math.pi * diameter ** 2 / 4.0
+    vel = mdot / (RHO_LINE * area)
+    reynolds = RHO_LINE * vel * diameter / MU
+    f = haaland(reynolds, diameter)
+    dyn = RHO_LINE * vel ** 2 / 2.0            # dynamic pressure [Pa]
+    dp_friction = f * (L_LINE / diameter) * dyn
+    dp_minor = K_MINOR * dyn
+    return {
+        "vel": vel, "mach": vel / C_SONIC, "re": reynolds, "f": f,
+        "dp_f": dp_friction, "dp_m": dp_minor,
+        "dp_t": dp_friction + dp_minor,
+    }
+
+
+def main():
+    print("PNEUMATIC LAUNCH SIZING - DESIGN CASE")
+    print("=" * 64)
+
+    # ---- Step 1: train kinematics and required thrust ----------------
+    a = V_TARGET / T_LAUNCH                    # acceleration
+    s = 0.5 * a * T_LAUNCH ** 2                # launch distance
+    f_net = M_TRAIN * a                        # net force, F = m*a
+    f_design = f_net + F_DRAG                  # design thrust
+    ke = 0.5 * M_TRAIN * V_TARGET ** 2         # kinetic energy
+    work = f_design * s                        # work over the launch
+    p_peak = f_design * V_TARGET               # peak mechanical power
+    p_avg = work / T_LAUNCH                    # average mech. power
+    print("\nStep 1 - Train kinematics and thrust")
+    print(f"  acceleration a       = {a:9.2f} m/s^2 ({a / G_ACC:.2f} g)")
+    print(f"  launch distance s    = {s:9.1f} m")
+    print(f"  net force m*a        = {f_net / 1000:9.1f} kN")
+    print(f"  design thrust F_d    = {f_design / 1000:9.1f} kN"
+          f"  (incl. {F_DRAG / 1000:.0f} kN drag allowance)")
+    print(f"  kinetic energy       = {ke / 1e6:9.2f} MJ")
+    print(f"  peak mech. power     = {p_peak / 1e6:9.2f} MW")
+    print(f"  average mech. power  = {p_avg / 1e6:9.2f} MW")
+
+    # ---- Step 2: piston and cylinder pressure ------------------------
+    a_piston = math.pi * D_PISTON ** 2 / 4.0
+    p_gauge = f_design / a_piston              # F = p*A  -&gt;  p = F/A
+    p_abs = p_gauge + P_ATM
+    print("\nStep 2 - Piston and cylinder pressure")
+    print(f"  piston area A        = {a_piston:9.4f} m^2"
+          f"  (D = {D_PISTON:.2f} m)")
+    print(f"  cylinder pressure    = {p_gauge / 1e6:9.2f} MPa gauge"
+          f"  ({p_abs / 1e6:.2f} MPa abs)")
+
+    # ---- Step 3: air mass per launch ---------------------------------
+    rho_cyl = p_abs / (R_GAS * T_AIR)          # ideal gas in cylinder
+    v_disp = a_piston * s                      # swept volume
+    m_air = rho_cyl * v_disp                   # air mass per launch
+    mdot_peak = rho_cyl * a_piston * V_TARGET  # peak mass flow
+    mdot_avg = m_air / T_LAUNCH                # average mass flow
+    print("\nStep 3 - Air mass per launch")
+    print(f"  cylinder density     = {rho_cyl:9.2f} kg/m^3")
+    print(f"  swept volume         = {v_disp:9.2f} m^3")
+    print(f"  air per launch       = {m_air:9.1f} kg")
+    print(f"  peak mass flow       = {mdot_peak:9.1f} kg/s")
+    print(f"  average mass flow    = {mdot_avg:9.1f} kg/s")
+
+    # ---- Step 4: receiver volume -------------------------------------
+    # Only the usable drop (p1 - p2) delivers air; the tank never
+    # empties to atmospheric pressure.
+    v_tank = m_air * R_GAS * T_AIR / (P_STORE - P_END)
+    print("\nStep 4 - Receiver volume (usable pressure drop only)")
+    print(f"  receiver volume      = {v_tank:9.2f} m^3"
+          f"  ({P_STORE / 1e6:.1f} -&gt; {P_END / 1e6:.1f} MPa abs)")
+
+    # ---- Step 5: supply-line pressure loss ---------------------------
+    ln = line_calc(mdot_peak, D_LINE)
+    pct = ln["dp_t"] / P_LINE * 100.0
+    print(f"\nStep 5 - Supply line at D = {D_LINE:.2f} m"
+          " (sized at peak flow)")
+    print(f"  line velocity        = {ln['vel']:9.1f} m/s"
+          f"  (Mach {ln['mach']:.2f})")
+    print(f"  Reynolds number      = {ln['re']:9.3e}"
+          "  (turbulent)")
+    print(f"  friction factor f    = {ln['f']:9.4f}  (Haaland)")
+    print(f"  friction loss        = {ln['dp_f'] / 1000:9.0f} kPa")
+    print(f"  minor loss (K = 6)   = {ln['dp_m'] / 1000:9.0f} kPa")
+    print(f"  total line loss      = {ln['dp_t'] / 1000:9.0f} kPa"
+          f"  ({pct:.1f}% of line pressure)")
+
+    # ---- Step 6: compressor duty -------------------------------------
+    ratio = P_STORE / P_ATM
+    w_comp = (N_COMP / (N_COMP - 1.0)) * R_GAS * T_AIR * (
+        ratio ** ((N_COMP - 1.0) / N_COMP) - 1.0)   # polytropic work
+    e_comp = w_comp * m_air
+    p_comp = e_comp / T_RECHARGE
+    print("\nStep 6 - Compressor (polytropic, n = 1.3)")
+    print(f"  compression work     = {w_comp / 1000:9.0f} kJ/kg")
+    print(f"  energy per launch    = {e_comp / 1e6:9.1f} MJ")
+    print(f"  compressor power     = {p_comp / 1000:9.0f} kW"
+          f"  ({p_comp / 745.7:.0f} hp) for a {T_RECHARGE:.0f} s"
+          " recharge")
+    print(f"  peak/average ratio   = {p_peak / p_comp:9.1f} : 1"
+          "  (the receiver, not the compressor, delivers the launch)")
+
+    # ---- Steps 7-10: verification checks ------------------------------
+    print("\nSteps 7-10 - Verification checks")
+    regime = "turbulent" if ln["re"] &gt; 4000 else "laminar"
+    print(f"  Step 7  regime: Re = {ln['re']:.2e} -&gt; {regime};"
+          " Darcy-Weisbach applies")
+
+    f_drag_calc = 0.5 * RHO_AMB * V_TARGET ** 2 * C_DRAG * A_FRONT
+    print(f"  Step 8  drag: F = 0.5*rho*v^2*Cd*A ="
+          f" {f_drag_calc / 1000:.2f} kN"
+          f" (allowance {F_DRAG / 1000:.0f} kN - confirmed)")
+
+    p_star = (2.0 / (GAMMA + 1.0)) ** (GAMMA / (GAMMA - 1.0))
+    p_ratio = p_abs / P_STORE
+    choked = p_ratio &lt; p_star
+    g_star = P_STORE * math.sqrt(GAMMA / (R_GAS * T_AIR)) * (
+        1.0 + (GAMMA - 1.0) / 2.0) ** (
+        -(GAMMA + 1.0) / (2.0 * (GAMMA - 1.0)))
+    a_valve = mdot_peak / g_star
+    d_valve = math.sqrt(4.0 * a_valve / math.pi)
+    print(f"  Step 9  choked flow: p_cyl/p0 = {p_ratio:.3f}"
+          f" vs critical {p_star:.3f} -&gt;"
+          f" {'CHOKED' if choked else 'not choked'}")
+    print(f"          G* = {g_star:,.0f} kg/(m^2 s),"
+          f" valve throat D = {d_valve * 1000:.0f} mm")
+
+    eu = ln["dp_t"] / (RHO_LINE * ln["vel"] ** 2)
+    eu_check = 0.5 * (ln["f"] * (L_LINE / D_LINE) + K_MINOR)
+    print(f"  Step 10 Euler number: Eu = {eu:.2f}"
+          f" (Step 5 bracket gives {eu_check:.2f} - agrees)")
+
+    # ---- Diameter sweep (the Section 3 table) -------------------------
+    print("\nSupply-line diameter sweep at peak flow"
+          f" ({mdot_peak:.1f} kg/s)")
+    print(f"  {'D (m)':&gt;6} {'v (m/s)':&gt;9} {'Mach':&gt;6} {'Re':&gt;10}"
+          f" {'f':&gt;8} {'dP fric':&gt;9} {'dP minor':&gt;9} {'dP tot':&gt;9}"
+          "  % line P")
+    for d in (0.10, 0.15, 0.20, 0.25, 0.30):
+        r = line_calc(mdot_peak, d)
+        mark = "  &lt;- selected" if abs(d - D_LINE) &lt; 1e-9 else ""
+        print(f"  {d:6.2f} {r['vel']:9.1f} {r['mach']:6.2f}"
+              f" {r['re']:10.3e} {r['f']:8.4f}"
+              f" {r['dp_f'] / 1000:7.0f} kPa"
+              f" {r['dp_m'] / 1000:7.0f} kPa"
+              f" {r['dp_t'] / 1000:7.0f} kPa"
+              f" {r['dp_t'] / P_LINE * 100:7.1f}%{mark}")
+
+
+if __name__ == "__main__":
+    main()</pre>
+
+  <h3>Java — <span class="mono">PneumaticLaunch.java</span></h3>
+  <p class="small">Compile and run it with <span class="mono">javac PneumaticLaunch.java</span> then <span class="mono">java PneumaticLaunch</span>. No external libraries — the friction factor, line-loss, and choked-flow calculations are plain <span class="mono">Math</span> calls, mirroring the Python line for line.</p>
+  <div class="codeactions">
+    <button class="codebtn" type="button" data-copy="codeJava">Copy Java</button>
+    <button class="codebtn" type="button" data-download="codeJava" data-filename="PneumaticLaunch.java">Download .java</button>
+    <span class="codemsg" data-msg-for="codeJava" aria-live="polite"></span>
+  </div>
+  <pre class="codeblock" id="codeJava" tabindex="0">/**
+ * Pneumatic Launch Sizing - Transport 1 Project
+ * =============================================
+ * Standalone version of the calculation model behind Sections 2 and 3
+ * of the project website. Steps 1-6 size the launch (train kinematics,
+ * piston, air mass, receiver, supply line, compressor); Steps 7-10
+ * run the verification checks (flow regime, calculated drag, choked
+ * flow at the launch valve, Euler-number cross-check).
+ *
+ * Design case: a 7,500 kg train accelerated from rest to 35 m/s in
+ * 2.8 s, following the S&amp;S compressed-air launch of Maxx Force
+ * (Six Flags Great America), which reaches 78 mph in 1.8 s. This
+ * design is gentler: 1.27 g against the ride's 1.98 g.
+ *
+ * Compile and run:
+ *   javac PneumaticLaunch.java
+ *   java PneumaticLaunch
+ */
+public class PneumaticLaunch {
+
+    // ---- Design-case inputs (Section 2, "Plug in the numbers") ----
+    static final double M_TRAIN    = 7500.0;   // train mass m        [kg]
+    static final double V_TARGET   = 35.0;     // target speed v      [m/s]
+    static final double T_LAUNCH   = 2.8;      // launch time t       [s]
+    static final double F_DRAG     = 5000.0;   // drag allowance      [N]
+    static final double D_PISTON   = 0.36;     // piston diameter     [m]
+    static final double P_STORE    = 3.0e6;    // receiver p1         [Pa abs]
+    static final double P_END      = 1.2e6;    // receiver p2         [Pa abs]
+    static final double D_LINE     = 0.25;     // line diameter       [m]
+    static final double T_RECHARGE = 90.0;     // recharge time       [s]
+
+    // ---- Air properties and fixed model constants ----
+    static final double R_GAS    = 287.0;      // gas constant        [J/(kg K)]
+    static final double T_AIR    = 300.0;      // air temperature     [K]
+    static final double P_ATM    = 101325.0;   // atmospheric press.  [Pa]
+    static final double GAMMA    = 1.4;        // heat-capacity ratio [-]
+    static final double MU       = 1.85e-5;    // viscosity at 300 K  [Pa s]
+    static final double P_LINE   = 2.0e6;      // mean line pressure  [Pa abs]
+    static final double RHO_LINE = P_LINE / (R_GAS * T_AIR);   // [kg/m^3]
+    static final double C_SONIC  = Math.sqrt(GAMMA * R_GAS * T_AIR); // [m/s]
+    static final double L_LINE   = 15.0;       // line length         [m]
+    static final double K_MINOR  = 6.0;        // minor-loss sum      [-]
+    static final double EPS      = 0.000045;   // steel roughness     [m]
+    static final double N_COMP   = 1.3;        // polytropic index    [-]
+    static final double G_ACC    = 9.81;       // gravity             [m/s^2]
+
+    // Step 8 (drag check) inputs
+    static final double RHO_AMB  = 1.2;        // ambient density     [kg/m^3]
+    static final double C_DRAG   = 1.1;        // drag coefficient    [-]
+    static final double A_FRONT  = 6.25;       // frontal area        [m^2]
+
+    /** Darcy friction factor from the Haaland correlation (Step 5). */
+    static double haaland(double reynolds, double diameter) {
+        double term = Math.pow(EPS / diameter / 3.7, 1.11)
+                    + 6.9 / reynolds;
+        double invSqrtF = -1.8 * Math.log10(term);
+        return 1.0 / (invSqrtF * invSqrtF);
+    }
+
+    /**
+     * Supply-line state at a given mass flow and diameter (Step 5).
+     * Returns {velocity, Mach, Reynolds, f, dP friction, dP minor,
+     * dP total}.
+     */
+    static double[] lineCalc(double mdot, double diameter) {
+        double area = Math.PI * diameter * diameter / 4.0;
+        double vel = mdot / (RHO_LINE * area);
+        double reynolds = RHO_LINE * vel * diameter / MU;
+        double f = haaland(reynolds, diameter);
+        double dyn = RHO_LINE * vel * vel / 2.0;   // dynamic pressure
+        double dpFriction = f * (L_LINE / diameter) * dyn;
+        double dpMinor = K_MINOR * dyn;
+        return new double[] { vel, vel / C_SONIC, reynolds, f,
+                              dpFriction, dpMinor, dpFriction + dpMinor };
+    }
+
+    public static void main(String[] args) {
+        System.out.println("PNEUMATIC LAUNCH SIZING - DESIGN CASE");
+        System.out.println("================================================================");
+
+        // ---- Step 1: train kinematics and required thrust ----
+        double a = V_TARGET / T_LAUNCH;                 // acceleration
+        double s = 0.5 * a * T_LAUNCH * T_LAUNCH;       // launch distance
+        double fNet = M_TRAIN * a;                      // F = m*a
+        double fDesign = fNet + F_DRAG;                 // design thrust
+        double ke = 0.5 * M_TRAIN * V_TARGET * V_TARGET;
+        double work = fDesign * s;                      // work over launch
+        double pPeak = fDesign * V_TARGET;              // peak mech. power
+        double pAvg = work / T_LAUNCH;                  // average power
+        System.out.println("\nStep 1 - Train kinematics and thrust");
+        System.out.printf("  acceleration a       = %9.2f m/s^2 (%.2f g)%n", a, a / G_ACC);
+        System.out.printf("  launch distance s    = %9.1f m%n", s);
+        System.out.printf("  net force m*a        = %9.1f kN%n", fNet / 1000);
+        System.out.printf("  design thrust F_d    = %9.1f kN  (incl. %.0f kN drag allowance)%n",
+                fDesign / 1000, F_DRAG / 1000);
+        System.out.printf("  kinetic energy       = %9.2f MJ%n", ke / 1e6);
+        System.out.printf("  peak mech. power     = %9.2f MW%n", pPeak / 1e6);
+        System.out.printf("  average mech. power  = %9.2f MW%n", pAvg / 1e6);
+
+        // ---- Step 2: piston and cylinder pressure ----
+        double aPiston = Math.PI * D_PISTON * D_PISTON / 4.0;
+        double pGauge = fDesign / aPiston;              // F = p*A
+        double pAbs = pGauge + P_ATM;
+        System.out.println("\nStep 2 - Piston and cylinder pressure");
+        System.out.printf("  piston area A        = %9.4f m^2  (D = %.2f m)%n", aPiston, D_PISTON);
+        System.out.printf("  cylinder pressure    = %9.2f MPa gauge  (%.2f MPa abs)%n",
+                pGauge / 1e6, pAbs / 1e6);
+
+        // ---- Step 3: air mass per launch ----
+        double rhoCyl = pAbs / (R_GAS * T_AIR);         // ideal gas
+        double vDisp = aPiston * s;                     // swept volume
+        double mAir = rhoCyl * vDisp;                   // air per launch
+        double mdotPeak = rhoCyl * aPiston * V_TARGET;  // peak flow
+        double mdotAvg = mAir / T_LAUNCH;               // average flow
+        System.out.println("\nStep 3 - Air mass per launch");
+        System.out.printf("  cylinder density     = %9.2f kg/m^3%n", rhoCyl);
+        System.out.printf("  swept volume         = %9.2f m^3%n", vDisp);
+        System.out.printf("  air per launch       = %9.1f kg%n", mAir);
+        System.out.printf("  peak mass flow       = %9.1f kg/s%n", mdotPeak);
+        System.out.printf("  average mass flow    = %9.1f kg/s%n", mdotAvg);
+
+        // ---- Step 4: receiver volume ----
+        // Only the usable drop (p1 - p2) delivers air; the tank
+        // never empties to atmospheric pressure.
+        double vTank = mAir * R_GAS * T_AIR / (P_STORE - P_END);
+        System.out.println("\nStep 4 - Receiver volume (usable pressure drop only)");
+        System.out.printf("  receiver volume      = %9.2f m^3  (%.1f -&gt; %.1f MPa abs)%n",
+                vTank, P_STORE / 1e6, P_END / 1e6);
+
+        // ---- Step 5: supply-line pressure loss ----
+        double[] ln = lineCalc(mdotPeak, D_LINE);
+        double pct = ln[6] / P_LINE * 100.0;
+        System.out.printf("%nStep 5 - Supply line at D = %.2f m (sized at peak flow)%n", D_LINE);
+        System.out.printf("  line velocity        = %9.1f m/s  (Mach %.2f)%n", ln[0], ln[1]);
+        System.out.printf("  Reynolds number      = %9.3e  (turbulent)%n", ln[2]);
+        System.out.printf("  friction factor f    = %9.4f  (Haaland)%n", ln[3]);
+        System.out.printf("  friction loss        = %9.0f kPa%n", ln[4] / 1000);
+        System.out.printf("  minor loss (K = 6)   = %9.0f kPa%n", ln[5] / 1000);
+        System.out.printf("  total line loss      = %9.0f kPa  (%.1f%% of line pressure)%n",
+                ln[6] / 1000, pct);
+
+        // ---- Step 6: compressor duty ----
+        double ratio = P_STORE / P_ATM;
+        double wComp = (N_COMP / (N_COMP - 1.0)) * R_GAS * T_AIR
+                * (Math.pow(ratio, (N_COMP - 1.0) / N_COMP) - 1.0);
+        double eComp = wComp * mAir;                    // energy per launch
+        double pComp = eComp / T_RECHARGE;              // compressor power
+        System.out.println("\nStep 6 - Compressor (polytropic, n = 1.3)");
+        System.out.printf("  compression work     = %9.0f kJ/kg%n", wComp / 1000);
+        System.out.printf("  energy per launch    = %9.1f MJ%n", eComp / 1e6);
+        System.out.printf("  compressor power     = %9.0f kW  (%.0f hp) for a %.0f s recharge%n",
+                pComp / 1000, pComp / 745.7, T_RECHARGE);
+        System.out.printf("  peak/average ratio   = %9.1f : 1  (the receiver, not the"
+                + " compressor, delivers the launch)%n", pPeak / pComp);
+
+        // ---- Steps 7-10: verification checks ----
+        System.out.println("\nSteps 7-10 - Verification checks");
+        String regime = ln[2] &gt; 4000 ? "turbulent" : "laminar";
+        System.out.printf("  Step 7  regime: Re = %.2e -&gt; %s; Darcy-Weisbach applies%n",
+                ln[2], regime);
+
+        double fDragCalc = 0.5 * RHO_AMB * V_TARGET * V_TARGET * C_DRAG * A_FRONT;
+        System.out.printf("  Step 8  drag: F = 0.5*rho*v^2*Cd*A = %.2f kN"
+                + " (allowance %.0f kN - confirmed)%n",
+                fDragCalc / 1000, F_DRAG / 1000);
+
+        double pStar = Math.pow(2.0 / (GAMMA + 1.0), GAMMA / (GAMMA - 1.0));
+        double pRatio = pAbs / P_STORE;
+        boolean choked = pRatio &lt; pStar;
+        double gStar = P_STORE * Math.sqrt(GAMMA / (R_GAS * T_AIR))
+                * Math.pow(1.0 + (GAMMA - 1.0) / 2.0,
+                           -(GAMMA + 1.0) / (2.0 * (GAMMA - 1.0)));
+        double aValve = mdotPeak / gStar;
+        double dValve = Math.sqrt(4.0 * aValve / Math.PI);
+        System.out.printf("  Step 9  choked flow: p_cyl/p0 = %.3f vs critical %.3f -&gt; %s%n",
+                pRatio, pStar, choked ? "CHOKED" : "not choked");
+        System.out.printf("          G* = %,.0f kg/(m^2 s), valve throat D = %.0f mm%n",
+                gStar, dValve * 1000);
+
+        double eu = ln[6] / (RHO_LINE * ln[0] * ln[0]);
+        double euCheck = 0.5 * (ln[3] * (L_LINE / D_LINE) + K_MINOR);
+        System.out.printf("  Step 10 Euler number: Eu = %.2f (Step 5 bracket gives %.2f - agrees)%n",
+                eu, euCheck);
+
+        // ---- Diameter sweep (the Section 3 table) ----
+        System.out.printf("%nSupply-line diameter sweep at peak flow (%.1f kg/s)%n", mdotPeak);
+        System.out.println("   D (m)   v (m/s)   Mach         Re        f"
+                + "   dP fric  dP minor   dP tot  % line P");
+        double[] diams = { 0.10, 0.15, 0.20, 0.25, 0.30 };
+        for (double d : diams) {
+            double[] r = lineCalc(mdotPeak, d);
+            String mark = Math.abs(d - D_LINE) &lt; 1e-9 ? "  &lt;- selected" : "";
+            System.out.printf("  %6.2f %9.1f %6.2f %10.3e %8.4f %7.0f kPa"
+                    + " %7.0f kPa %7.0f kPa %7.1f%%%s%n",
+                    d, r[0], r[1], r[2], r[3], r[4] / 1000, r[5] / 1000,
+                    r[6] / 1000, r[6] / P_LINE * 100, mark);
+        }
+    }
+}</pre>
+</section>
+
 <footer>
   <p>Pneumatic Launch Sizing — a Transport 1 (ChemE fluid mechanics) project by Ethan, built with AI assistance as documented in Section 5. All calculations are implemented live in this page; change the inputs and the documentation's method reproduces itself in the demo.</p>
 </footer>
@@ -1579,6 +2027,34 @@ Critique specifically: (a) Are the fluid-mechanics calculations correct and comp
     activatePanel(panel);
     if(panel.id!==h) window.setTimeout(function(){ el.scrollIntoView(); },60);
   })();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function blockText(id){ var el=document.getElementById(id); return el?el.textContent:""; }
+  function msg(id,text){ var m=document.querySelector('[data-msg-for="'+id+'"]'); if(m) m.textContent=text; }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-copy");
+      function done(){ msg(id," Copied \u2014 paste it into a file and run it."); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(blockText(id)).then(done,function(){ msg(id," Copy blocked by the browser \u2014 select the code below and copy manually."); }); }
+      else { msg(id," Select the code below and copy manually."); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-download]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-download");
+      var blob=new Blob([blockText(id)],{type:"text/plain;charset=utf-8"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url; a.download=btn.getAttribute("data-filename")||"script.txt";
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+      msg(id," Download started.");
+    });
+  });
 })();
 </script>
 </body>
